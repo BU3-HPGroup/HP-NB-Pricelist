@@ -2138,3 +2138,9 @@ html[data-theme="dark"] .chip-g.gC { background: #22272f; color: #c3c9d3; }
 .alloc-table.alloc-v2 .a-psrp, .alloc-table.alloc-v2 .a-pdp { color: var(--k-promo, #c8102e); }
 .alloc-table.alloc-v2 th, .alloc-table.alloc-v2 td { padding-left: 10px; padding-right: 10px; }
 @media (min-width: 721px) { .alloc-table.alloc-v2:not(.one-group) tr.cont td.psrp-c .psv { visibility: hidden; } }
+
+/* Promos page: Dealer Promos | End User Promos tabs (2026-12-02) */
+.promos-grid > .promo-sub { grid-column: 1 / -1; margin-bottom: -8px; }
+.promos-grid > .empty-note { grid-column: 1 / -1; }
+.eligible em.x2 { font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; padding: 1px 6px; margin-left: 4px; border-radius: 999px; background: #c8961d; color: #fff; vertical-align: 1px; }
+.promos-grid:has(> .promo-sub) { padding-top: 16px; }

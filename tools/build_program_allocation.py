@@ -24,6 +24,8 @@ Rules (agreed with Ed, Nov 2026)
   - If the dealer's group has no program qty for the model and the model is in exactly ONE group's program,
     the units come out of that group (e.g. Group A dealers buying 15-fc0932AU, which only has Group C qty).
     If the model is in several groups' programs, the line is ignored (e.g. a Group C dealer on fc0947AU).
+  - --realloc-from DATE (reallocation, e.g. Dec 1): placements billed before DATE come off the group's qty first;
+    what is left is split again by the area %, and only placements from DATE are charged to the areas.
   - An area that places more than its share keeps exactly what it placed; the rest of the group's qty is
     split across the other areas by the same %. If a whole group is used up, it shows 0 left and "N over".
 """
@@ -74,6 +76,8 @@ def main():
     ap.add_argument("--valid-from", default=None, help="first day the allocation applies, e.g. 2026-11-19")
     ap.add_argument("--valid-until", default=None, help="last day, e.g. 2026-11-30")
     ap.add_argument("--reallocation", default=None, help="date of the next reallocation, e.g. 2026-12-01")
+    ap.add_argument("--realloc-from", default=None,
+                    help="reallocation date: earlier placements reduce the group qty, the rest is re-split by area %%")
     ap.add_argument("--fresh-from", default=None,
                     help="start fresh logging on this date: placements before it are taken off quietly (the qty shown "
                          "starts from what was left), and only placements from this date are listed")
@@ -128,7 +132,7 @@ def main():
             op = p["type"] in OPEN_TYPES or (pn, g) in OPEN_GROUPS
             q = int(q)
             rows[pn]["groups"][g] = {"g": g, "qty": q, "open": op, "split": None if op else lr(q, PCT),
-                                     "placedAreas": [0] * 5, "placed": 0}
+                                     "placedAreas": [0] * 5, "placed": 0, "pre": 0}
 
     # ---- placements ----
     files = []
@@ -175,7 +179,9 @@ def main():
             if ai is None and not v["open"]:
                 e["why"] = f"Department {e['dept']} is not one of the areas"; ignored.append(e); continue
             v["placed"] += e["qty"]
-            if ai is not None:
+            if a.realloc_from and d < a.realloc_from:
+                v["pre"] += e["qty"]                      # before the reallocation: off the group qty, not an area
+            elif ai is not None:
                 v["placedAreas"][ai] += e["qty"]
             entries.append(e)
 
@@ -185,17 +191,19 @@ def main():
         for g, v in r["groups"].items():
             q, p = v["qty"], v["placedAreas"]
             v["left"] = max(0, q - v["placed"])
+            base = max(0, q - v.pop("pre", 0))                # qty the areas share (after a reallocation)
             v["over"] = max(0, v["placed"] - q)
             if v["over"]:
                 over.append({"model": r["model"], "id": r["id"], "group": g, "qty": q, "placed": v["placed"], "over": v["over"]})
             if v["open"]:
                 v["areas"] = None; v.pop("split"); v.pop("placedAreas"); continue
+            v["split"] = lr(base, PCT)
             alloc = list(v["split"]); v["rebalanced"] = False
             if any(pi > si for pi, si in zip(p, alloc)):
                 locked = set()
                 while True:
                     free = [i for i in range(5) if i not in locked]
-                    rest = q - sum(p[i] for i in locked)
+                    rest = base - sum(p[i] for i in locked)
                     if not free or rest <= 0:
                         break
                     new = {i for i in free if rest * PCT[i] / sum(PCT[j] for j in free) < p[i]}
@@ -206,7 +214,7 @@ def main():
                 alloc = [0] * 5
                 for i in locked:
                     alloc[i] = p[i]
-                for i, x in zip(free, lr(max(0, q - sum(p[i] for i in locked)), [PCT[i] for i in free])):
+                for i, x in zip(free, lr(max(0, base - sum(p[i] for i in locked)), [PCT[i] for i in free])):
                     alloc[i] = x
                 v["rebalanced"] = True
             v["alloc"] = alloc
@@ -272,6 +280,7 @@ def main():
         "validFrom": a.valid_from or a.as_of,
         "validUntil": a.valid_until,
         "reallocation": a.reallocation,
+        "reallocFrom": a.realloc_from,
         "areas": AREAS,
         "groups": sorted({v["g"] for r in rows.values() for v in r["groups"]}),
         "count": len(rows),

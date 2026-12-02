@@ -927,10 +927,25 @@
     });
   }
 
+  // Promos page has two tabs: Dealer Promos (#/promos, promo DP / dealer-group tiers / upgrade offers)
+  // and End User Promos (#/promos/end-user, consumer programs like GCash, HyperX, Home Credit + the freebie).
+  // promos.json entries carry "audience": "end-user" (default) or "dealer".
+  const PROMO_TABS = {
+    dealer: { title: "Dealer Promos", eyebrow: "For dealers", desc: "Promo dealer prices by dealer group and other dealer offers from the current pricelist." },
+    "end-user": { title: "End User Promos", eyebrow: "For your customers", desc: "HP consumer promotions your customers can claim, their validity periods and rewards. Always check the official mechanics before quoting." }
+  };
+  function promoAudience(pr) { return pr.audience === "dealer" ? "dealer" : "end-user"; }
   function renderPromos() {
     const f = state.freebie;
     const today = todayISO();
-    const cards = state.promos.map((pr) => {
+    const route = currentRoute();
+    const sub = route.view === "promos" ? route.sub : "dealer";
+    state.promosReady = true;
+    const T = PROMO_TABS[sub];
+    $("#promosTitle").textContent = T.title;
+    const eb = $("#promosView .eyebrow"); if (eb) eb.textContent = T.eyebrow;
+    const cd = $("#promosView .category-desc"); if (cd) cd.textContent = T.desc;
+    const cards = state.promos.filter((pr) => promoAudience(pr) === sub).map((pr) => {
       const upcoming = pr.start && pr.start > today;
       // models on our lists that are in the official eligible products table
       const onList = [];
@@ -960,7 +975,7 @@
             <ul>${onList.map((o) => `<li><a href="${productLink(o.p, o.m)}"><span>${esc(o.p.model)}${o.m === "ltb" ? ' <em class="mini-ltb">LTB</em>' : ""}</span><b>${rw(o)}</b></a></li>`).join("")}</ul>
           </details>` : (pr.eligible || []).length ? `<p class="eligible-none">None of the participating models are on our current pricelist.</p>` : ""}
           ${(pr.eligible || []).length ? `<details class="eligible eligible-all"><summary>All ${pr.eligible.length} participating models (HP list)</summary>
-            <ul>${pr.eligible.map((e) => `<li><span>${esc(e.name)}</span><b>${typeof e.reward === "number" ? fmtPrice(e.reward) : esc(e.rewardText || "")}</b></li>`).join("")}</ul>
+            <ul>${pr.eligible.map((e) => `<li><span>${esc(e.name)}</span><b>${typeof e.reward === "number" ? fmtPrice(e.reward) : esc(e.rewardText || "")}${e.double ? ' <em class="x2">2X</em>' : ""}</b></li>`).join("")}</ul>
           </details>` : ""}
           <div class="promo-actions">
             ${href ? `<a class="btn btn-primary" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(pr.cta || "View Promo Details")} ${ICONS.external}<span class="visually-hidden"> (opens in a new tab)</span></a>` : ""}
@@ -1014,7 +1029,19 @@
         <ul>${pdp.map((p) => `<li><a href="#/product/${encodeURIComponent(p.id)}"><span class="m">${esc(p.model)}</span>
           <span class="nums"><s>${fmtPrice(p.dp)}</s><b>${fmtPrice(p.promoDp)}</b><em>Save ${fmtPrice(p.dp - p.promoDp)}</em></span></a></li>`).join("")}</ul>
       </section>` : "");
-    $("#promosGrid").innerHTML = pdpPanel + (f ? `<aside class="freebie-banner">
+    const nEU = state.promos.filter((pr) => promoAudience(pr) === "end-user").length;
+    const nDealer = (addonPanel ? 1 : 0) + (tierPanel || psrpPanel ? 1 : 0) + (pdp.length ? 1 : 0) + state.promos.filter((pr) => promoAudience(pr) === "dealer").length;
+    const tabs = `<nav class="alloc-sub promo-sub" aria-label="Promo pages">
+        <a href="#/promos" class="${sub === "dealer" ? "on" : ""}"${sub === "dealer" ? ' aria-current="page"' : ""}>Dealer Promos${nDealer ? ` <span>${nDealer}</span>` : ""}</a>
+        <a href="#/promos/end-user" class="${sub === "end-user" ? "on" : ""}"${sub === "end-user" ? ' aria-current="page"' : ""}>End User Promos${nEU ? ` <span>${nEU}</span>` : ""}</a>
+      </nav>`;
+    const grid = $("#promosGrid");
+    grid.dataset.sub = sub;
+    if (sub === "dealer") {
+      grid.innerHTML = tabs + pdpPanel + (cards || "") + (pdpPanel || cards ? "" : '<p class="empty-note">No dealer promos right now.</p>');
+      return;
+    }
+    grid.innerHTML = tabs + (f ? `<aside class="freebie-banner">
         <img src="${esc(f.image)}" alt="${esc(f.name)}" width="160" height="128" loading="lazy">
         <div><span class="freebie-tag">${esc(f.label || "FREE")} with HP laptops</span>
         <h2>${esc(f.name)}${f.sku ? ` <small>${esc(f.sku)}</small>` : ""}</h2>
@@ -1022,7 +1049,7 @@
         ${(f.excluded || []).length ? `<details class="eligible excluded"><summary>Not included with ${f.excluded.length} models</summary>
           <ul>${f.excluded.map((x) => `<li><span>${esc(x.name)}</span><b>${esc(x.productNumber)}</b></li>`).join("")}</ul>
         </details>` : ""}</div>
-      </aside>` : "") + (cards || '<p class="empty-note">No active promotions right now.</p>');
+      </aside>` : "") + (cards || '<p class="empty-note">No end user promos right now.</p>');
   }
 
   // ---------- Details modal + gallery ----------
@@ -1036,7 +1063,7 @@
     return `<div class="inclusions">
       <h3 class="detail-h">Promos &amp; inclusions</h3>
       ${f ? `<div class="incl freebie"><img src="${esc(f.thumb || f.image)}" alt="" width="56" height="45"><div><b>${esc(f.label || "FREE")}: ${esc(f.name)}${f.sku ? ` (${esc(f.sku)})` : ""}</b><span>${esc(f.caption || "")}</span></div></div>` : ""}
-      ${r ? `<a class="incl reward" href="#/promos">${ICONS.gift}<div><b>${fmtPrice(r.amount)} ${esc(r.label)} reward</b><span>${esc(r.title)} · ${esc(r.period)}</span></div></a>` : ""}
+      ${r ? `<a class="incl reward" href="#/promos/end-user">${ICONS.gift}<div><b>${fmtPrice(r.amount)} ${esc(r.label)} reward</b><span>${esc(r.title)} · ${esc(r.period)}</span></div></a>` : ""}
     </div>`;
   }
 
@@ -1159,7 +1186,7 @@
     $(".modal-close", modal).focus({ preventScroll: true });
     if (push) {
       const r = currentRoute();
-      const base = r.view === "type" ? "#/type/" + encodeURIComponent(r.type) : r.view === "ltb" ? "#/ltb/" : r.view === "promos" ? "#/promos/" : r.view === "allocation" ? "#/allocation/" + (r.sub ? r.sub + "/" : "")
+      const base = r.view === "type" ? "#/type/" + encodeURIComponent(r.type) : r.view === "ltb" ? "#/ltb/" : r.view === "promos" ? "#/promos/" + (r.sub === "end-user" ? "end-user/" : "") : r.view === "allocation" ? "#/allocation/" + (r.sub ? r.sub + "/" : "")
         : r.view === "finder" ? "#/finder/" + (r.params ? r.params + "/" : "") : "#/";
       history.pushState({ product: id }, "", base + (base.endsWith("/") ? "" : "/") + "product/" + encodeURIComponent(id));
     }
@@ -1596,7 +1623,7 @@
     const parts = h.split("/").filter(Boolean);
     const r = { view: "all", type: null, product: null };
     if (parts[0] === "sites") r.view = "sites";
-    else if (parts[0] === "promos") r.view = "promos";
+    else if (parts[0] === "promos") { r.view = "promos"; r.sub = parts[1] === "end-user" ? "end-user" : "dealer"; }
     else if (parts[0] === "allocation") { r.view = "allocation"; r.sub = parts[1] === "placements" ? "placements" : ""; }
     else if (parts[0] === "ltb") r.view = "ltb";
     else if (parts[0] === "finder") { r.view = "finder"; r.params = parts[1] && parts[1] !== "product" ? parts[1] : ""; }
@@ -1615,6 +1642,7 @@
     $("#promosView").hidden = r.view !== "promos";
     $("#allocView").hidden = r.view !== "allocation";
     if (r.view === "allocation" && state.alloc && ($("#allocBody").dataset.sub || "") !== (r.sub || "")) renderAlloc();
+    if (r.view === "promos" && state.promosReady && ($("#promosGrid").dataset.sub || "") !== r.sub) renderPromos();
     $("#finderView").hidden = r.view !== "finder";
     if (!sites) setMode(r.view === "ltb" ? "ltb" : "main");
     // the finder page: re-read its settings from the address, except when only a product popup opens/closes

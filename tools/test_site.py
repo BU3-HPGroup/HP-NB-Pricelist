@@ -44,7 +44,7 @@ if _al:
     _gr = [v for r in _al["rows"] for v in r["groups"]]
     check("allocation: every model/group has program qty and either area limits or open", all(v["qty"] > 0 and (v["open"] or len(v["areas"]) == len(_al["areas"])) for v in _gr), str(_al["count"]))
     check("allocation: areas never exceed what is left, left = qty - placed", all(v["left"] == max(0, v["qty"] - v["placed"]) and (v["open"] or sum(v["areas"]) <= v["left"] + 0) for v in _gr))
-    check("allocation: no % or budget or stock published", set(_al) <= {"version", "program", "asOf", "validFrom", "validUntil", "reallocation", "areas", "groups", "count", "rows", "placements"} and "onhand" not in json.dumps(_al))
+    check("allocation: no % or budget or stock published", set(_al) <= {"version", "program", "asOf", "validFrom", "validUntil", "reallocation", "reallocFrom", "areas", "groups", "count", "rows", "placements"} and "onhand" not in json.dumps(_al))
 _up = [p for p in data if p.get("promoState") == "upcoming"]
 check("'Don't offer yet' promos are not used as the selling price", all(p.get("promoSrp") is None and p.get("promoDp") is None and p.get("upcomingSrp") for p in _up), str(len(_up)))
 check("Type matches Excel", all(by_model[r["Model"].strip()]["type"] == r["Type"].strip() for r in xl))
@@ -181,8 +181,14 @@ with sync_playwright() as pw:
     from datetime import date as _date
     _today = _date.today().isoformat()
     active = [x for x in promos["promos"] if (not x.get("end") or x["end"] >= _today) and (not x.get("start") or x["start"] <= _today)]
-    pg.goto(BASE + "#/promos"); pg.wait_for_selector("#promosGrid"); pg.wait_for_timeout(300)
+    pg.goto(BASE + "#/promos"); pg.wait_for_selector("#promosGrid .promo-sub"); pg.wait_for_timeout(300)
+    check("promos: Dealer Promos tab is the default", pg.inner_text("#promosTitle") == "Dealer Promos" and pg.locator(".promo-sub a.on").inner_text().startswith("Dealer Promos"))
+    check("promos: dealer tab has no consumer promo cards or freebie", pg.locator(".promo-card").count() == len([x for x in active if x.get("audience") == "dealer"]) and pg.locator(".freebie-banner").count() == 0)
+    dtxt = pg.inner_text("#promosGrid")
+    pg.click('.promo-sub a[href="#/promos/end-user"]'); pg.wait_for_timeout(300)
+    check("promos: End User Promos tab opens", "end-user" in pg.url and pg.inner_text("#promosTitle") == "End User Promos" and pg.locator(".tier-panel").count() == 0)
     txt = pg.inner_text("#promosGrid")
+    active = [x for x in active if x.get("audience", "end-user") != "dealer"]
     if active:
         check("promos tab shows every active promo", pg.locator(".promo-card").count() == len(active), str(len(active)))
         for x in active:
@@ -205,6 +211,7 @@ with sync_playwright() as pw:
     else:
         check("ended promos are hidden automatically", pg.locator(".promo-card").count() == len(active), str(len(active)))
     check("freebie banner shown", "A08JTAA" in txt)
+    pg.goto(BASE + "#/promos"); pg.wait_for_selector("#promosGrid .promo-sub"); pg.wait_for_timeout(300)
     pdps = [p for p in data if p.get("promoDp") is not None and p["promoDp"] < p["dp"] and not p.get("promoTiers") and p.get("promoSrp") is None]
     check("promos page lists Promo DP models", pg.locator(".pdp-panel:not(.addon-panel):not(.tier-panel) li").count() == len(pdps), str(len(pdps)))
     tiered = [p for p in data if p.get("promoTiers")]
@@ -266,7 +273,7 @@ with sync_playwright() as pw:
     pg.goto(BASE + "#/product/" + fp["id"]); pg.wait_for_selector("#detailModal:not([hidden])")
     check("other model detail still has freebie", "A08JTAA" in pg.inner_text("#detailBody"))
     pg.keyboard.press("Escape")
-    pg.goto(BASE + "#/promos"); pg.wait_for_selector(".freebie-banner")
+    pg.goto(BASE + "#/promos/end-user"); pg.wait_for_selector(".freebie-banner")
     check("promos banner lists excluded models", "Not included with 22 models" in pg.inner_text(".freebie-banner"))
 
     # ---------- Alignment + downloads ----------
@@ -629,7 +636,7 @@ with sync_playwright() as pw:
     check("mobile LTB: sale price visible on first screen", sb["y"] + sb["height"] < 844, str(sb))
     check("mobile LTB: no horizontal scroll", not mp.evaluate("document.documentElement.scrollWidth > window.innerWidth"))
     mp.screenshot(path=f"{SHOTS}/mobile-ltb.png")
-    mp.goto(BASE + "#/promos"); mp.wait_for_selector("#promosGrid"); mp.wait_for_timeout(300)
+    mp.goto(BASE + "#/promos/end-user"); mp.wait_for_selector("#promosGrid .promo-card"); mp.wait_for_timeout(300)
     check("mobile promos: no horizontal scroll", not mp.evaluate("document.documentElement.scrollWidth > window.innerWidth"))
     if active:
         cta = mp.locator(f"#promo-{active[0]['id']} .promo-actions .btn").first.bounding_box()

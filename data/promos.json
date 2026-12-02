@@ -126,6 +126,279 @@
   },
   "promos": [
     {
+      "id": "hp-double-rewards",
+      "name": "GCash & Pluxee",
+      "audience": "end-user",
+      "title": "2X Rewards — up to ₱16,000 GCash or Pluxee vouchers",
+      "image": "assets/images/promos/hp-double-rewards-dec2026-kv.webp",
+      "mechanics": "assets/images/promos/hp-double-rewards-dec2026-mechanics.webp",
+      "imageAlt": "HP 2X Rewards: get up to PHP 16,000 GCash and Pluxee vouchers on select HP laptops, December 1, 2026 to January 31, 2027",
+      "start": "2026-12-01",
+      "end": "2027-01-31",
+      "caption": "It's twice as nice: customers who buy a participating HP laptop get a free GCash or Pluxee e-voucher of up to ₱16,000. Selected models qualify for Double Rewards.",
+      "highlights": [
+        "Reward of ₱2,000 to ₱16,000, depending on the model (45 participating models; 24 get Double Rewards)",
+        "Customer registers on the HP REAL Redemption site (or the QR on the flyer): scan or type the serial number, purchase date, pick GCash or Pluxee, then verify by email OTP",
+        "Customer must turn on the laptop and activate Windows within 14 days of purchase — the reward is final only after HP validates the activation",
+        "Final confirmation email within 5 working days; max. 2 units per transaction; not for volume purchases or with other promos for the same products"
+      ],
+      "url": "https://realapp.ext.hp.com/Redemption/ph/Customer/Index",
+      "cta": "Open HP REAL Redemption",
+      "rewardLabel": "GCash/Pluxee",
+      "eligible": [
+        {
+          "name": "HP OMNIBOOK5LAPTOPAI16-AF1062TU ALL",
+          "sku": "16-AF1062TU",
+          "reward": 2000
+        },
+        {
+          "name": "HP OMNIBOOK 5 FLIP 14-FP0093TU ALL",
+          "sku": "14-FP0093TU",
+          "reward": 2000
+        },
+        {
+          "name": "HP OmniBook 3 NGAI 15-fn0046AU",
+          "sku": "15-FN0046AU",
+          "reward": 2000
+        },
+        {
+          "name": "HP OmniBook 3 14-hy0025AU",
+          "sku": "14-HY0025AU",
+          "reward": 2000
+        },
+        {
+          "name": "HP OmniBook 3 AI PC 14-ht0144TU",
+          "sku": "14-HT0144TU",
+          "reward": 2000
+        },
+        {
+          "name": "HP OmniBook 3 AI PC 14-ht0145TU",
+          "sku": "14-HT0145TU",
+          "reward": 2000
+        },
+        {
+          "name": "Victus 15-fa2661TX",
+          "sku": "15-FA2661TX",
+          "reward": 2000
+        },
+        {
+          "name": "HP OMNIBOOK5LAPTOPAI16-AF1063TU ALL",
+          "sku": "16-AF1063TU",
+          "reward": 3000
+        },
+        {
+          "name": "HP OMNIBOOK 5 LAPTOP16-BC1015AU ALL",
+          "sku": "16-BC1015AU",
+          "reward": 3000
+        },
+        {
+          "name": "HP OMNIBOOK 5 NGAI 16-AG1106AU ALL",
+          "sku": "16-AG1106AU",
+          "reward": 3000
+        },
+        {
+          "name": "HP OMNIBOOK7AERONGAI13-BG1055AU ALL",
+          "sku": "13-BG1055AU",
+          "reward": 3000
+        },
+        {
+          "name": "HP OMNIBOOK7AERONGAI13-BG1056AU ALL",
+          "sku": "13-BG1056AU",
+          "reward": 3000
+        },
+        {
+          "name": "HP OmniBook 5 NGAI 14-he0046QU",
+          "sku": "14-HE0046QU",
+          "reward": 3000
+        },
+        {
+          "name": "HP OmniBook 3 16-by0036AU",
+          "sku": "16-BY0036AU",
+          "reward": 3000
+        },
+        {
+          "name": "HP OmniBook 3 16-by0055AU",
+          "sku": "16-BY0055AU",
+          "reward": 3000
+        },
+        {
+          "name": "HP OmniBook 3 AI PC 16-bw0039AU",
+          "sku": "16-BW0039AU",
+          "reward": 3000
+        },
+        {
+          "name": "HP OmniBook 3 AI PC 14-ht0092TU",
+          "sku": "14-HT0092TU",
+          "reward": 3000
+        },
+        {
+          "name": "HP OmniBook 5 Flip 14-fp0162TU",
+          "sku": "14-FP0162TU",
+          "reward": 3000
+        },
+        {
+          "name": "HP OmniBook 5 14-hm0072AU",
+          "sku": "14-HM0072AU",
+          "reward": 4000
+        },
+        {
+          "name": "HP OmniBook 5 AI PC 14-kf0002TU",
+          "sku": "14-KF0002TU",
+          "reward": 4000
+        },
+        {
+          "name": "HP OmniBook 3 16-bu0384TU",
+          "sku": "16-BU0384TU",
+          "reward": 4000
+        },
+        {
+          "name": "HP OMNIBOOK 5 LAPTOP16-BC1014AU ALL",
+          "sku": "16-BC1014AU",
+          "reward": 4000,
+          "double": true
+        },
+        {
+          "name": "HP OMNIBOOK 5 FLIP 14-FP0060TU ALL",
+          "sku": "14-FP0060TU",
+          "reward": 6000,
+          "double": true
+        },
+        {
+          "name": "HP OMNIBOOK 5 FLIP 14-FP0061TU ALL",
+          "sku": "14-FP0061TU",
+          "reward": 6000,
+          "double": true
+        },
+        {
+          "name": "HP OMNIBOOK X LAPTOP14-FE1009QU ALL",
+          "sku": "14-FE1009QU",
+          "reward": 6000,
+          "double": true
+        },
+        {
+          "name": "HP OmniBook X FlipNGAI 14-fk0112AU",
+          "sku": "14-FK0112AU",
+          "reward": 6000,
+          "double": true
+        },
+        {
+          "name": "HP OMNIBOOK X LAPTOP14-FE0015QU A/P",
+          "sku": "14-FE0015QU",
+          "reward": 8000,
+          "double": true
+        },
+        {
+          "name": "HP OMNIBOOK X LAPTOP14-FE0028QU ALL",
+          "sku": "14-FE0028QU",
+          "reward": 8000,
+          "double": true
+        },
+        {
+          "name": "HP OmniBook X FlipNGAI 14-fk0111AU",
+          "sku": "14-FK0111AU",
+          "reward": 8000,
+          "double": true
+        },
+        {
+          "name": "HP OmniBook X FlipNGAI 14-fm0124TU",
+          "sku": "14-FM0124TU",
+          "reward": 8000,
+          "double": true
+        },
+        {
+          "name": "HP OmniBook X Flip NG AI PC 14-kb0076TU",
+          "sku": "14-KB0076TU",
+          "reward": 8000,
+          "double": true
+        },
+        {
+          "name": "HP OmniBook X Flip NG AI PC 14-fm0181TU",
+          "sku": "14-FM0181TU",
+          "reward": 8000,
+          "double": true
+        },
+        {
+          "name": "HP OmniBook X Flip NG AI PC 14-fm0178TU",
+          "sku": "14-FM0178TU",
+          "reward": 8000,
+          "double": true
+        },
+        {
+          "name": "HP OmniBook X FlipNGAI 14-fm0206TU",
+          "sku": "14-FM0206TU",
+          "reward": 8000,
+          "double": true
+        },
+        {
+          "name": "HP OmniBook X FlipNGAI 14-fm0208TU",
+          "sku": "14-FM0208TU",
+          "reward": 8000,
+          "double": true
+        },
+        {
+          "name": "HP OMNIBOOKULTRAFLIP14-FH0087TU A/P",
+          "sku": "14-FH0087TU",
+          "reward": 10000,
+          "double": true
+        },
+        {
+          "name": "HP OMNIBOOKULTRAFLIP14-FH0062TU ALL",
+          "sku": "14-FH0062TU",
+          "reward": 10000,
+          "double": true
+        },
+        {
+          "name": "HP OmniBook 5 Flip NG AI PC 14-km0062TU",
+          "sku": "14-KM0062TU",
+          "reward": 10000,
+          "double": true
+        },
+        {
+          "name": "HP OmniBook 5 Flip NG AI PC 14-km0063TU",
+          "sku": "14-KM0063TU",
+          "reward": 10000,
+          "double": true
+        },
+        {
+          "name": "HP OmniBook X Flip NG AI PC 14-kb0100TU",
+          "sku": "14-KB0100TU",
+          "reward": 10000,
+          "double": true
+        },
+        {
+          "name": "HP OMNIBOOKULTRAFLIP14-FH0088TU A/P",
+          "sku": "14-FH0088TU",
+          "reward": 12000,
+          "double": true
+        },
+        {
+          "name": "HP OMNIBOOKULTRAFLIP14-FH0089TU A/P",
+          "sku": "14-FH0089TU",
+          "reward": 12000,
+          "double": true
+        },
+        {
+          "name": "HP OMNIBOOKULTRAFLIP14-FH0063TU ALL",
+          "sku": "14-FH0063TU",
+          "reward": 12000,
+          "double": true
+        },
+        {
+          "name": "HP OMNIBOOKULTRAFLIP14-FH0064TU ALL",
+          "sku": "14-FH0064TU",
+          "reward": 12000,
+          "double": true
+        },
+        {
+          "name": "HP OmniBook Ultra NG AI PC 14-kd0010TU",
+          "sku": "14-KD0010TU",
+          "reward": 16000,
+          "double": true
+        }
+      ],
+      "source": "Official HP flyer + mechanics \"HP Double Rewards EDM.pdf\" (HP PC RealApp Promo, Dec 1, 2026 – Jan 31, 2027)"
+    },
+    {
       "id": "gcash-holiday",
       "name": "GCash",
       "title": "HP for them. GCash for you. — up to ₱8,000 GCash",
@@ -366,7 +639,8 @@
           "reward": 8000
         }
       ],
-      "source": "Official HP flyer + mechanics \"Q127 GCASH.pdf\" (HP PC GCash Holiday Promo Nov)"
+      "source": "Official HP flyer + mechanics \"Q127 GCASH.pdf\" (HP PC GCash Holiday Promo Nov)",
+      "audience": "end-user"
     },
     {
       "id": "hyperx-monitor",
@@ -449,7 +723,8 @@
           "monitor": "27E"
         }
       ],
-      "source": "Official HP flyer + mechanics \"HyperX H EDM - Compliant.pdf\" (HyperX Monitor Holiday Promo 2026)"
+      "source": "Official HP flyer + mechanics \"HyperX H EDM - Compliant.pdf\" (HyperX Monitor Holiday Promo 2026)",
+      "audience": "end-user"
     }
   ],
   "addons": [],

@@ -1,10 +1,11 @@
 {
  "version": 2,
  "program": "CPS Q127 M1 + M2",
- "asOf": "2026-11-23",
- "validFrom": "2026-11-19",
- "validUntil": "2026-11-30",
- "reallocation": "2026-12-01",
+ "asOf": "2026-12-02",
+ "validFrom": "2026-12-01",
+ "validUntil": "2026-12-30",
+ "reallocation": null,
+ "reallocFrom": "2026-12-01",
  "areas": [
   "GMA 1",
   "GMA 2",
@@ -30,36 +31,36 @@
      "qty": 112,
      "open": false,
      "split": [
-      29,
-      52,
-      11,
-      13,
-      7
+      3,
+      6,
+      1,
+      1,
+      1
      ],
      "placedAreas": [
       0,
       0,
       0,
       0,
-      100
+      0
      ],
      "placed": 100,
      "left": 12,
      "over": 0,
-     "rebalanced": true,
+     "rebalanced": false,
      "alloc": [
       3,
       6,
       1,
-      2,
-      100
+      1,
+      1
      ],
      "areas": [
       3,
       6,
       1,
-      2,
-      0
+      1,
+      1
      ]
     },
     {
@@ -104,42 +105,42 @@
      "qty": 14,
      "open": false,
      "split": [
-      4,
-      6,
-      1,
-      2,
-      1
+      0,
+      0,
+      0,
+      0,
+      0
      ],
      "placedAreas": [
       0,
       0,
       0,
       0,
-      2
+      0
      ],
-     "placed": 2,
-     "left": 12,
-     "over": 0,
-     "rebalanced": true,
+     "placed": 17,
+     "left": 0,
+     "over": 3,
+     "rebalanced": false,
      "alloc": [
-      3,
-      6,
-      1,
-      2,
-      2
+      0,
+      0,
+      0,
+      0,
+      0
      ],
      "areas": [
-      3,
-      6,
-      1,
-      2,
+      0,
+      0,
+      0,
+      0,
       0
      ]
     }
    ],
    "qty": 140,
-   "placed": 102,
-   "left": 38,
+   "placed": 117,
+   "left": 26,
    "open": false
   },
   {
@@ -153,36 +154,36 @@
      "qty": 148,
      "open": false,
      "split": [
-      38,
-      68,
-      15,
-      18,
-      9
+      31,
+      54,
+      12,
+      14,
+      7
      ],
      "placedAreas": [
       0,
-      10,
+      0,
       0,
       0,
       0
      ],
-     "placed": 10,
-     "left": 138,
+     "placed": 30,
+     "left": 118,
      "over": 0,
      "rebalanced": false,
      "alloc": [
-      38,
-      68,
-      15,
-      18,
-      9
+      31,
+      54,
+      12,
+      14,
+      7
      ],
      "areas": [
-      38,
-      58,
-      15,
-      18,
-      9
+      31,
+      54,
+      12,
+      14,
+      7
      ]
     },
     {
@@ -227,29 +228,29 @@
      "qty": 19,
      "open": false,
      "split": [
-      5,
-      9,
-      2,
-      2,
-      1
+      0,
+      0,
+      0,
+      0,
+      0
      ],
      "placedAreas": [
       0,
       0,
       0,
       0,
-      22
+      4
      ],
-     "placed": 22,
+     "placed": 31,
      "left": 0,
-     "over": 3,
+     "over": 12,
      "rebalanced": true,
      "alloc": [
       0,
       0,
       0,
       0,
-      22
+      0
      ],
      "areas": [
       0,
@@ -261,8 +262,8 @@
     }
    ],
    "qty": 186,
-   "placed": 32,
-   "left": 157,
+   "placed": 61,
+   "left": 137,
    "open": false
   },
   {
@@ -313,36 +314,36 @@
      "qty": 20,
      "open": false,
      "split": [
-      5,
-      9,
-      2,
       3,
-      1
+      5,
+      1,
+      1,
+      0
      ],
      "placedAreas": [
       0,
       0,
-      10,
+      0,
       0,
       0
      ],
      "placed": 10,
      "left": 10,
      "over": 0,
-     "rebalanced": true,
+     "rebalanced": false,
      "alloc": [
       3,
       5,
-      10,
       1,
-      1
+      1,
+      0
      ],
      "areas": [
       3,
       5,
-      0,
       1,
-      1
+      1,
+      0
      ]
     },
     {
@@ -351,9 +352,9 @@
      "open": false,
      "split": [
       5,
-      9,
+      8,
       2,
-      3,
+      2,
       1
      ],
      "placedAreas": [
@@ -361,25 +362,25 @@
       0,
       0,
       0,
-      2
+      0
      ],
      "placed": 2,
      "left": 18,
      "over": 0,
-     "rebalanced": true,
+     "rebalanced": false,
      "alloc": [
       5,
-      9,
+      8,
       2,
       2,
-      2
+      1
      ],
      "areas": [
       5,
-      9,
+      8,
       2,
       2,
-      0
+      1
      ]
     }
    ],
@@ -399,15 +400,15 @@
      "qty": 150,
      "open": false,
      "split": [
-      39,
-      69,
-      15,
-      18,
-      9
+      26,
+      45,
+      10,
+      12,
+      6
      ],
      "placedAreas": [
       0,
-      51,
+      0,
       0,
       0,
       0
@@ -417,18 +418,18 @@
      "over": 0,
      "rebalanced": false,
      "alloc": [
-      39,
-      69,
-      15,
-      18,
-      9
+      26,
+      45,
+      10,
+      12,
+      6
      ],
      "areas": [
-      39,
-      18,
-      15,
-      18,
-      9
+      26,
+      45,
+      10,
+      12,
+      6
      ]
     },
     {
@@ -473,29 +474,29 @@
      "qty": 32,
      "open": false,
      "split": [
-      8,
-      15,
-      3,
-      4,
-      2
+      0,
+      0,
+      0,
+      0,
+      0
      ],
      "placedAreas": [
       0,
       0,
       0,
       0,
-      50
+      0
      ],
-     "placed": 50,
+     "placed": 96,
      "left": 0,
-     "over": 18,
-     "rebalanced": true,
+     "over": 64,
+     "rebalanced": false,
      "alloc": [
       0,
       0,
       0,
       0,
-      50
+      0
      ],
      "areas": [
       0,
@@ -507,7 +508,7 @@
     }
    ],
    "qty": 214,
-   "placed": 101,
+   "placed": 147,
    "left": 131,
    "open": false
   },
@@ -522,15 +523,15 @@
      "qty": 200,
      "open": false,
      "split": [
-      52,
-      92,
-      20,
-      24,
-      12
+      36,
+      63,
+      14,
+      17,
+      8
      ],
      "placedAreas": [
       0,
-      62,
+      0,
       0,
       0,
       0
@@ -540,18 +541,18 @@
      "over": 0,
      "rebalanced": false,
      "alloc": [
-      52,
-      92,
-      20,
-      24,
-      12
+      36,
+      63,
+      14,
+      17,
+      8
      ],
      "areas": [
-      52,
-      30,
-      20,
-      24,
-      12
+      36,
+      63,
+      14,
+      17,
+      8
      ]
     },
     {
@@ -596,42 +597,42 @@
      "qty": 38,
      "open": false,
      "split": [
-      10,
-      17,
+      8,
+      15,
+      3,
       4,
-      5,
       2
      ],
      "placedAreas": [
-      1,
+      0,
       0,
       0,
       0,
       0
      ],
-     "placed": 1,
-     "left": 37,
+     "placed": 6,
+     "left": 32,
      "over": 0,
      "rebalanced": false,
      "alloc": [
-      10,
-      17,
+      8,
+      15,
+      3,
       4,
-      5,
       2
      ],
      "areas": [
-      9,
-      17,
+      8,
+      15,
+      3,
       4,
-      5,
       2
      ]
     }
    ],
    "qty": 276,
-   "placed": 63,
-   "left": 213,
+   "placed": 68,
+   "left": 208,
    "open": false
   },
   {
@@ -645,15 +646,15 @@
      "qty": 108,
      "open": false,
      "split": [
-      28,
-      50,
+      25,
+      43,
+      9,
       11,
-      13,
       6
      ],
      "placedAreas": [
       0,
-      14,
+      0,
       0,
       0,
       0
@@ -663,17 +664,17 @@
      "over": 0,
      "rebalanced": false,
      "alloc": [
-      28,
-      50,
+      25,
+      43,
+      9,
       11,
-      13,
       6
      ],
      "areas": [
-      28,
-      36,
+      25,
+      43,
+      9,
       11,
-      13,
       6
      ]
     },
@@ -719,29 +720,29 @@
      "qty": 14,
      "open": false,
      "split": [
-      4,
-      6,
-      1,
-      2,
-      1
+      0,
+      0,
+      0,
+      0,
+      0
      ],
      "placedAreas": [
       0,
-      10,
       0,
       0,
-      10
+      0,
+      0
      ],
-     "placed": 20,
+     "placed": 21,
      "left": 0,
-     "over": 6,
-     "rebalanced": true,
+     "over": 7,
+     "rebalanced": false,
      "alloc": [
       0,
-      10,
       0,
       0,
-      10
+      0,
+      0
      ],
      "areas": [
       0,
@@ -753,7 +754,7 @@
     }
    ],
    "qty": 136,
-   "placed": 34,
+   "placed": 35,
    "left": 108,
    "open": false
   },
@@ -768,15 +769,15 @@
      "qty": 25,
      "open": false,
      "split": [
-      7,
-      12,
+      6,
+      10,
       2,
       3,
       1
      ],
      "placedAreas": [
       0,
-      3,
+      0,
       0,
       0,
       0
@@ -786,15 +787,15 @@
      "over": 0,
      "rebalanced": false,
      "alloc": [
-      7,
-      12,
+      6,
+      10,
       2,
       3,
       1
      ],
      "areas": [
-      7,
-      9,
+      6,
+      10,
       2,
       3,
       1
@@ -950,14 +951,14 @@
      "open": false,
      "split": [
       5,
-      9,
+      8,
       2,
-      3,
+      2,
       1
      ],
      "placedAreas": [
       0,
-      2,
+      0,
       0,
       0,
       0
@@ -968,16 +969,16 @@
      "rebalanced": false,
      "alloc": [
       5,
-      9,
+      8,
       2,
-      3,
+      2,
       1
      ],
      "areas": [
       5,
-      7,
+      8,
       2,
-      3,
+      2,
       1
      ]
     },
@@ -994,15 +995,15 @@
      "g": "C",
      "qty": 3,
      "open": true,
-     "placed": 0,
-     "left": 3,
-     "over": 0,
+     "placed": 13,
+     "left": 0,
+     "over": 10,
      "areas": null
     }
    ],
    "qty": 26,
-   "placed": 2,
-   "left": 24,
+   "placed": 15,
+   "left": 21,
    "open": false
   },
   {
@@ -1106,15 +1107,15 @@
      "qty": 94,
      "open": false,
      "split": [
-      25,
-      43,
+      20,
+      35,
+      8,
       9,
-      11,
-      6
+      4
      ],
      "placedAreas": [
       0,
-      18,
+      0,
       0,
       0,
       0
@@ -1124,18 +1125,18 @@
      "over": 0,
      "rebalanced": false,
      "alloc": [
-      25,
-      43,
+      20,
+      35,
+      8,
       9,
-      11,
-      6
+      4
      ],
      "areas": [
-      25,
-      25,
+      20,
+      35,
+      8,
       9,
-      11,
-      6
+      4
      ]
     },
     {
@@ -1180,29 +1181,29 @@
      "qty": 16,
      "open": false,
      "split": [
-      4,
-      7,
-      2,
-      2,
-      1
+      0,
+      0,
+      0,
+      0,
+      0
      ],
      "placedAreas": [
       0,
       0,
-      4,
       0,
-      13
+      0,
+      5
      ],
-     "placed": 17,
+     "placed": 22,
      "left": 0,
-     "over": 1,
+     "over": 6,
      "rebalanced": true,
      "alloc": [
       0,
       0,
-      4,
       0,
-      13
+      0,
+      0
      ],
      "areas": [
       0,
@@ -1214,7 +1215,7 @@
     }
    ],
    "qty": 126,
-   "placed": 35,
+   "placed": 40,
    "left": 92,
    "open": false
   },
@@ -1589,32 +1590,32 @@
      "qty": 408,
      "open": false,
      "split": [
-      106,
-      188,
-      41,
-      49,
-      24
+      0,
+      0,
+      0,
+      0,
+      0
      ],
      "placedAreas": [
       0,
-      370,
-      4,
-      10,
-      13
+      270,
+      0,
+      0,
+      0
      ],
-     "placed": 397,
-     "left": 11,
-     "over": 0,
+     "placed": 802,
+     "left": 0,
+     "over": 394,
      "rebalanced": true,
      "alloc": [
-      11,
-      370,
-      4,
-      10,
-      13
+      0,
+      0,
+      0,
+      0,
+      0
      ],
      "areas": [
-      11,
+      0,
       0,
       0,
       0,
@@ -1623,18 +1624,528 @@
     }
    ],
    "qty": 408,
-   "placed": 397,
-   "left": 11,
+   "placed": 802,
+   "left": 0,
    "open": false
   }
  ],
  "placements": {
-  "label": "Nov 5–22",
+  "label": "Nov 5 – Dec 1",
   "since": "2026-11-05",
   "fresh": false,
-  "units": 787,
+  "units": 1306,
   "models": 13,
   "entries": [
+   {
+    "date": "2026-12-01",
+    "pn": "E2HE2PA",
+    "model": "HP Laptop 15-fd1655TU",
+    "id": "15-fd1655tu",
+    "qty": 4,
+    "rep": "Jade Iris Flores",
+    "dept": "SDC_PROV3",
+    "area": "PROV 3",
+    "customer": "HOMELINKAPPLIANCE INC.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871343464",
+    "src": "0111318242"
+   },
+   {
+    "date": "2026-12-01",
+    "pn": "DW4U9PA",
+    "model": "HP OmniBook 3 AI PC 14-ht0145TU",
+    "id": "14-ht0145tu",
+    "qty": 5,
+    "rep": "Jade Iris Flores",
+    "dept": "SDC_PROV3",
+    "area": "PROV 3",
+    "customer": "HOMELINKAPPLIANCE INC.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871343464",
+    "src": "0111318242"
+   },
+   {
+    "date": "2026-12-01",
+    "pn": "DM8L6PA",
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "qty": 90,
+    "rep": "Lady Leslie Bueno",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Golden Laptops Incorporated",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871343248",
+    "src": "0111317983"
+   },
+   {
+    "date": "2026-12-01",
+    "pn": "DM8L6PA",
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "qty": 80,
+    "rep": "Lady Leslie Bueno",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Golden Laptops Incorporated",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871343248",
+    "src": "0111317983"
+   },
+   {
+    "date": "2026-12-01",
+    "pn": "DM8L6PA",
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "qty": 20,
+    "rep": "Lady Leslie Bueno",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "VIB LAPTOP FACTORY CO.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871343247",
+    "src": "0111318140"
+   },
+   {
+    "date": "2026-12-01",
+    "pn": "DM8L6PA",
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "qty": 10,
+    "rep": "Lady Leslie Bueno",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "VIB LAPTOP FACTORY CO.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871343247",
+    "src": "0111318140"
+   },
+   {
+    "date": "2026-12-01",
+    "pn": "DM8L6PA",
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "qty": 20,
+    "rep": "Lady Leslie Bueno",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "SLEF (Laptop Factory) Enterprises",
+    "dealerGroup": "A",
+    "group": "C",
+    "doc": "0871343246",
+    "src": "0111318078"
+   },
+   {
+    "date": "2026-12-01",
+    "pn": "DM8L6PA",
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "qty": 10,
+    "rep": "Lady Leslie Bueno",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "SLEF (Laptop Factory) Enterprises",
+    "dealerGroup": "A",
+    "group": "C",
+    "doc": "0871343246",
+    "src": "0111318078"
+   },
+   {
+    "date": "2026-12-01",
+    "pn": "DM8L6PA",
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "qty": 20,
+    "rep": "Lady Leslie Bueno",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Golden Laptops Incorporated",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871343243",
+    "src": "0111318016"
+   },
+   {
+    "date": "2026-12-01",
+    "pn": "DM8L6PA",
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "qty": 20,
+    "rep": "Lady Leslie Bueno",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Golden Laptops Incorporated",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871343243",
+    "src": "0111318016"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E2HE2PA",
+    "model": "HP Laptop 15-fd1655TU",
+    "id": "15-fd1655tu",
+    "qty": 3,
+    "rep": "Kent Amen",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Villman Computer Systems Inc.",
+    "dealerGroup": "A",
+    "group": "A",
+    "doc": "0871342695",
+    "src": "0111317671"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E47WNPA",
+    "model": "HP Laptop 15-fc0289AU",
+    "id": "15-fc0289au",
+    "qty": 30,
+    "rep": "Reyhanna Cabaluna",
+    "dept": "SDC_PROV1",
+    "area": "PROV 1",
+    "customer": "TSS Corporation",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342690",
+    "src": "0111317316"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E47WNPA",
+    "model": "HP Laptop 15-fc0289AU",
+    "id": "15-fc0289au",
+    "qty": 5,
+    "rep": "Rose De Luna",
+    "dept": "SDC_PROV1",
+    "area": "PROV 1",
+    "customer": "Megabit Technologies",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342689",
+    "src": "0111317437"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E47WPPA",
+    "model": "HP Laptop 15-fc0523AU",
+    "id": "15-fc0523au",
+    "qty": 5,
+    "rep": "Rose De Luna",
+    "dept": "SDC_PROV1",
+    "area": "PROV 1",
+    "customer": "Megabit Technologies",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342689",
+    "src": "0111317437"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E2HE2PA",
+    "model": "HP Laptop 15-fd1655TU",
+    "id": "15-fd1655tu",
+    "qty": 5,
+    "rep": "Rose De Luna",
+    "dept": "SDC_PROV1",
+    "area": "PROV 1",
+    "customer": "Megabit Technologies",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342689",
+    "src": "0111317437"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E2HE3PA",
+    "model": "HP Laptop 15-fd1656TU",
+    "id": "15-fd1656tu",
+    "qty": 15,
+    "rep": "Rose De Luna",
+    "dept": "SDC_PROV1",
+    "area": "PROV 1",
+    "customer": "Megabit Technologies",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342689",
+    "src": "0111317437"
+   },
+   {
+    "date": "2026-11-26",
+    "pn": "E2HE2PA",
+    "model": "HP Laptop 15-fd1655TU",
+    "id": "15-fd1655tu",
+    "qty": 3,
+    "rep": "Kent Amen",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Villman Computer Systems Inc.",
+    "dealerGroup": "A",
+    "group": "A",
+    "doc": "0871342214",
+    "src": "0111317085"
+   },
+   {
+    "date": "2026-11-26",
+    "pn": "E2HE2PA",
+    "model": "HP Laptop 15-fd1655TU",
+    "id": "15-fd1655tu",
+    "qty": 3,
+    "rep": "Kent Amen",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Villman Computer Systems Inc.",
+    "dealerGroup": "A",
+    "group": "A",
+    "doc": "0871342143",
+    "src": "0111316942"
+   },
+   {
+    "date": "2026-11-26",
+    "pn": "E47WNPA",
+    "model": "HP Laptop 15-fc0289AU",
+    "id": "15-fc0289au",
+    "qty": 4,
+    "rep": "Sharimae Tarnate",
+    "dept": "SDC-PROV1",
+    "area": "PROV 1",
+    "customer": "MJR Computers & Laptops Specialist",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342142",
+    "src": "0111316946"
+   },
+   {
+    "date": "2026-11-25",
+    "pn": "DM8L6PA",
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "qty": 50,
+    "rep": "Lady Leslie Bueno",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Golden Laptops Incorporated",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871341806",
+    "src": "0111316583"
+   },
+   {
+    "date": "2026-11-25",
+    "pn": "DM8L6PA",
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "qty": 35,
+    "rep": "Lady Leslie Bueno",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Golden Laptops Incorporated",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871341806",
+    "src": "0111316583"
+   },
+   {
+    "date": "2026-11-25",
+    "pn": "DM8L6PA",
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "qty": 15,
+    "rep": "Lady Leslie Bueno",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "VIB LAPTOP FACTORY CO.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871341800",
+    "src": "0111316561"
+   },
+   {
+    "date": "2026-11-25",
+    "pn": "DM8L6PA",
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "qty": 10,
+    "rep": "Lady Leslie Bueno",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "VIB LAPTOP FACTORY CO.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871341800",
+    "src": "0111316561"
+   },
+   {
+    "date": "2026-11-25",
+    "pn": "DM8L6PA",
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "qty": 15,
+    "rep": "Lady Leslie Bueno",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "SLEF (Laptop Factory) Enterprises",
+    "dealerGroup": "A",
+    "group": "C",
+    "doc": "0871341798",
+    "src": "0111316503"
+   },
+   {
+    "date": "2026-11-25",
+    "pn": "DM8L6PA",
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "qty": 10,
+    "rep": "Lady Leslie Bueno",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "SLEF (Laptop Factory) Enterprises",
+    "dealerGroup": "A",
+    "group": "C",
+    "doc": "0871341798",
+    "src": "0111316503"
+   },
+   {
+    "date": "2026-11-25",
+    "pn": "DW4U8PA",
+    "model": "HP OmniBook 3 AI PC 14-ht0144TU",
+    "id": "14-ht0144tu",
+    "qty": 10,
+    "rep": "Jean Kenji Ang",
+    "dept": "SDC-PROV2",
+    "area": "PROV 2",
+    "customer": "Ethereum Technology Sales Inc",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871341795",
+    "src": "0111316693"
+   },
+   {
+    "date": "2026-11-25",
+    "pn": "E2HE2PA",
+    "model": "HP Laptop 15-fd1655TU",
+    "id": "15-fd1655tu",
+    "qty": 5,
+    "rep": "Kent Amen",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Villman Computer Systems Inc.",
+    "dealerGroup": "A",
+    "group": "A",
+    "doc": "0871341793",
+    "src": "0111316407"
+   },
+   {
+    "date": "2026-11-25",
+    "pn": "E2HE2PA",
+    "model": "HP Laptop 15-fd1655TU",
+    "id": "15-fd1655tu",
+    "qty": 3,
+    "rep": "Kent Amen",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Villman Computer Systems Inc.",
+    "dealerGroup": "A",
+    "group": "A",
+    "doc": "0871341792",
+    "src": "0111316405"
+   },
+   {
+    "date": "2026-11-25",
+    "pn": "E47WNPA",
+    "model": "HP Laptop 15-fc0289AU",
+    "id": "15-fc0289au",
+    "qty": 3,
+    "rep": "Raquel Pacadar",
+    "dept": "SDC_PROV2",
+    "area": "PROV 2",
+    "customer": "Asian Home Appliances",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871341791",
+    "src": "0111316396"
+   },
+   {
+    "date": "2026-11-25",
+    "pn": "E2HE2PA",
+    "model": "HP Laptop 15-fd1655TU",
+    "id": "15-fd1655tu",
+    "qty": 3,
+    "rep": "Kent Amen",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Villman Computer Systems Inc.",
+    "dealerGroup": "A",
+    "group": "A",
+    "doc": "0871341790",
+    "src": "0111316408"
+   },
+   {
+    "date": "2026-11-24",
+    "pn": "E47WNPA",
+    "model": "HP Laptop 15-fc0289AU",
+    "id": "15-fc0289au",
+    "qty": 1,
+    "rep": "Sharimae Tarnate",
+    "dept": "SDC-PROV1",
+    "area": "PROV 1",
+    "customer": "Mara Office Supplies",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871341378",
+    "src": "0111316219"
+   },
+   {
+    "date": "2026-11-24",
+    "pn": "DJ8T8PA",
+    "model": "HP Laptop 15-fd1618TU",
+    "id": "15-fd1618tu",
+    "qty": 1,
+    "rep": "Sharimae Tarnate",
+    "dept": "SDC-PROV1",
+    "area": "PROV 1",
+    "customer": "Startup Computer Parts",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871341377",
+    "src": "0111316145"
+   },
+   {
+    "date": "2026-11-24",
+    "pn": "DW4U8PA",
+    "model": "HP OmniBook 3 AI PC 14-ht0144TU",
+    "id": "14-ht0144tu",
+    "qty": 3,
+    "rep": "Reyhanna Cabaluna",
+    "dept": "SDC_PROV1",
+    "area": "PROV 1",
+    "customer": "Lighthouse Cooperative, Inc.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871341339",
+    "src": "0111315875"
+   },
+   {
+    "date": "2026-11-23",
+    "pn": "E47WNPA",
+    "model": "HP Laptop 15-fc0289AU",
+    "id": "15-fc0289au",
+    "qty": 3,
+    "rep": "Sharimae Tarnate",
+    "dept": "SDC-PROV1",
+    "area": "PROV 1",
+    "customer": "Redquinix Pisobox Computer Center",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871340969",
+    "src": "0111315738"
+   },
    {
     "date": "2026-11-20",
     "pn": "DW4U9PA",
@@ -2268,6 +2779,246 @@
   ],
   "earlier": [
    {
+    "date": "2026-11-27",
+    "pn": "E4PN6PA",
+    "model": "HP Laptop 15-fc0998AU",
+    "id": "15-fc0998au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Acrotech Micro Devices Inc.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342316",
+    "src": "0080041868"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E4PN6PA",
+    "model": "HP Laptop 15-fc0998AU",
+    "id": "15-fc0998au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Acrotech Micro Devices Inc.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342315",
+    "src": "0080041867"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E4PN6PA",
+    "model": "HP Laptop 15-fc0998AU",
+    "id": "15-fc0998au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Acrotech Micro Devices Inc.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342314",
+    "src": "0080041866"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E4PN6PA",
+    "model": "HP Laptop 15-fc0998AU",
+    "id": "15-fc0998au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Acrotech Micro Devices Inc.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342313",
+    "src": "0080041865"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E4PN6PA",
+    "model": "HP Laptop 15-fc0998AU",
+    "id": "15-fc0998au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Acrotech Micro Devices Inc.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342312",
+    "src": "0080041864"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E4PN6PA",
+    "model": "HP Laptop 15-fc0998AU",
+    "id": "15-fc0998au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Acrotech Micro Devices Inc.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342311",
+    "src": "0080041863"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E4PN6PA",
+    "model": "HP Laptop 15-fc0998AU",
+    "id": "15-fc0998au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Acrotech Micro Devices Inc.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342310",
+    "src": "0080041862"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E4PN6PA",
+    "model": "HP Laptop 15-fc0998AU",
+    "id": "15-fc0998au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Acrotech Micro Devices Inc.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342309",
+    "src": "0080041861"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E47WNPA",
+    "model": "HP Laptop 15-fc0289AU",
+    "id": "15-fc0289au",
+    "qty": 15,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Acrotech Micro Devices Inc.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342308",
+    "src": "0080041860"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E47WNPA",
+    "model": "HP Laptop 15-fc0289AU",
+    "id": "15-fc0289au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Asianic",
+    "dealerGroup": "A",
+    "group": "A",
+    "doc": "0871342307",
+    "src": "0080041859"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E47WNPA",
+    "model": "HP Laptop 15-fc0289AU",
+    "id": "15-fc0289au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Asianic",
+    "dealerGroup": "A",
+    "group": "A",
+    "doc": "0871342306",
+    "src": "0080041858"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E47WNPA",
+    "model": "HP Laptop 15-fc0289AU",
+    "id": "15-fc0289au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Asianic",
+    "dealerGroup": "A",
+    "group": "A",
+    "doc": "0871342305",
+    "src": "0080041857"
+   },
+   {
+    "date": "2026-11-27",
+    "pn": "E47WNPA",
+    "model": "HP Laptop 15-fc0289AU",
+    "id": "15-fc0289au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Asianic",
+    "dealerGroup": "A",
+    "group": "A",
+    "doc": "0871342304",
+    "src": "0080041856"
+   },
+   {
+    "date": "2026-11-24",
+    "pn": "E4PN6PA",
+    "model": "HP Laptop 15-fc0998AU",
+    "id": "15-fc0998au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Acrotech Micro Devices Inc.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871341233",
+    "src": "0080041855"
+   },
+   {
+    "date": "2026-11-24",
+    "pn": "E4PN6PA",
+    "model": "HP Laptop 15-fc0998AU",
+    "id": "15-fc0998au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Acrotech Micro Devices Inc.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871341232",
+    "src": "0080041854"
+   },
+   {
+    "date": "2026-11-24",
+    "pn": "E4PN6PA",
+    "model": "HP Laptop 15-fc0998AU",
+    "id": "15-fc0998au",
+    "qty": 10,
+    "rep": "Antonette Asuncion",
+    "dept": "SDC_GMA2",
+    "area": "GMA 2",
+    "customer": "Asianic",
+    "dealerGroup": "A",
+    "group": "A",
+    "doc": "0871341229",
+    "src": "0080041853"
+   },
+   {
     "date": "2026-11-13",
     "pn": "E4PN6PA",
     "model": "HP Laptop 15-fc0998AU",
@@ -2720,6 +3471,70 @@
   ],
   "ignored": [
    {
+    "date": "2026-11-26",
+    "pn": "E47WNPA",
+    "model": "HP Laptop 15-fc0289AU",
+    "id": "15-fc0289au",
+    "qty": 1,
+    "rep": "Cyrielle Vasquez",
+    "dept": "SDC_CORP1",
+    "area": "",
+    "customer": "JJTECH Computer Solution",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871342213",
+    "src": "0111317202",
+    "why": "Department SDC_CORP1 is not one of the areas"
+   },
+   {
+    "date": "2026-11-25",
+    "pn": "DW8J8PA",
+    "model": "HP OmniBook X Flip NG AI PC 14-kc0039AU",
+    "id": "14-kc0039au",
+    "qty": 2,
+    "rep": "Cleveland Bucayu",
+    "dept": "SDC_CORP1",
+    "area": "",
+    "customer": "Ifixz Enterprise Co.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871341622",
+    "src": "0111316323",
+    "why": "No Group C program qty for this model"
+   },
+   {
+    "date": "2026-11-24",
+    "pn": "E5MC7PA",
+    "model": "HP OmniBook X Flip NG AI PC 14-fm0208TU",
+    "id": "14-fm0208tu",
+    "qty": 4,
+    "rep": "Reyhanna Cabaluna",
+    "dept": "SDC_PROV1",
+    "area": "PROV 1",
+    "customer": "Philaser Marketing Corp.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871341343",
+    "src": "0111315900",
+    "why": "No Group C program qty for this model"
+   },
+   {
+    "date": "2026-11-24",
+    "pn": "E5MC6PA",
+    "model": "HP OmniBook X Flip NG AI PC 14-fm0206TU",
+    "id": "14-fm0206tu",
+    "qty": 4,
+    "rep": "Reyhanna Cabaluna",
+    "dept": "SDC_PROV1",
+    "area": "PROV 1",
+    "customer": "Philaser Marketing Corp.",
+    "dealerGroup": "C",
+    "group": "C",
+    "doc": "0871341343",
+    "src": "0111315900",
+    "why": "No Group C program qty for this model"
+   },
+   {
     "date": "2026-11-19",
     "pn": "DU5S8PA",
     "model": "HP OmniBook X Flip NG AI PC 14-kb0107TU",
@@ -2866,36 +3681,60 @@
   ],
   "over": [
    {
+    "model": "HP Laptop 15-fd1656TU",
+    "id": "15-fd1656tu",
+    "group": "C",
+    "qty": 14,
+    "placed": 17,
+    "over": 3
+   },
+   {
     "model": "HP Laptop 15-fd1655TU",
     "id": "15-fd1655tu",
     "group": "C",
     "qty": 19,
-    "placed": 22,
-    "over": 3
+    "placed": 31,
+    "over": 12
    },
    {
     "model": "HP Laptop 15-fc0289AU",
     "id": "15-fc0289au",
     "group": "C",
     "qty": 32,
-    "placed": 50,
-    "over": 18
+    "placed": 96,
+    "over": 64
    },
    {
     "model": "HP Laptop 15-fd1618TU",
     "id": "15-fd1618tu",
     "group": "C",
     "qty": 14,
-    "placed": 20,
-    "over": 6
+    "placed": 21,
+    "over": 7
+   },
+   {
+    "model": "HP OmniBook 3 AI PC 14-ht0144TU",
+    "id": "14-ht0144tu",
+    "group": "C",
+    "qty": 3,
+    "placed": 13,
+    "over": 10
    },
    {
     "model": "HP OmniBook 3 AI PC 14-ht0145TU",
     "id": "14-ht0145tu",
     "group": "C",
     "qty": 16,
-    "placed": 17,
-    "over": 1
+    "placed": 22,
+    "over": 6
+   },
+   {
+    "model": "HP Laptop 15-fc0932AU",
+    "id": "15-fc0932au",
+    "group": "C",
+    "qty": 408,
+    "placed": 802,
+    "over": 394
    }
   ]
  }

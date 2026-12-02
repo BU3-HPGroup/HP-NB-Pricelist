@@ -84,6 +84,8 @@ The tab icon combines the HP and Iontech logos: `favicon.ico` plus `assets/logos
 
 Edit `data/promos.json`. Each promo has an `id`, `title`, `start` and `end` (`YYYY-MM-DD`), `caption`, `highlights`, `image` (put the file in `assets/images/promos/`) and `url`.
 
+- The Promos page has two tabs: **Dealer Promos** (`#/promos`: promo DP by dealer group, Promo SRP/DP panels, upgrade offers) and **End User Promos** (`#/promos/end-user`: consumer programs such as GCash/Pluxee, HyperX, Home Credit, plus the freebie banner). A promo goes on the End User tab unless it has `"audience": "dealer"`.
+- `eligible` entries can carry `"double": true` to show a gold "2X" chip (HP Double Rewards).
 - Set `url` to `null` when there is no official page (like Home Credit). The card then only opens the flyer.
 - A promo hides itself automatically after its `end` date. To run a new promo, add a new entry.
 - `eligible` (GCash) is the official list of qualifying models and rewards. Models on our pricelist that match a SKU get a small reward badge.
@@ -115,6 +117,7 @@ python tools/build_program_allocation.py \
 - Each group is split GMA 1 26% · GMA 2 46% · PROV 1 10% · PROV 2 12% · PROV 3 6%. OmniBook 5, 5 Flip and X Flip (and a few 3–7 unit groups) are **open to all areas**, still limited by the group's qty.
 - Placements: every file in the sell-out folder, HP-NB invoices from `--since`. Returns and source documents starting with 8 are not deducted. The dealer's group comes from the dealer lists (Ultrium = A; unlisted dealers = C); the area from the Department. If the dealer's group has no qty for a model that is in only one group's program, it comes out of that group (e.g. Silicon Valley / EDS on 15-fc0932AU → Group C). If the model is in several groups, the line is ignored and listed.
 - An area that places more than its share keeps what it placed; the rest of the group is re-split across the other areas. A group that sells more than its program qty shows 0 left and "N over".
+- Reallocation (from Dec 1, 2026): add `--realloc-from 2026-12-01`. Placements billed before that date come off each group's qty; what is left is split again by the area %, and only placements from that date count against the areas. Example: `--since 2026-11-05 --as-of 2026-12-02 --valid-from 2026-12-01 --valid-until 2026-12-30 --realloc-from 2026-12-01`.
 - Add `--valid-from 2026-11-19 --valid-until 2026-11-30 --reallocation 2026-12-01`: the tab shows only "Valid November 19 to November 30, 2026 only. Reallocation on December 1." (no other notes, no program dates) and switches to "Allocation ended …" after the last day. Promo SRP and each group's promo DP are shown next to the qty (from the pricelist). Commit `data/allocation.json` only.
 - `--fresh-from 2026-11-19` starts fresh logging: placements before that date are taken off quietly (the Allocation column starts from what was left) and only placements from that date are shown. Keep passing the same `--fresh-from` on later runs so earlier placements stay hidden.
 - The old per-area tool (`tools/build_allocation.py`, below) is kept for reference.
