@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/logos/favicon-192.png">
   <link rel="apple-touch-icon" href="assets/logos/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261202-1">
+  <link rel="stylesheet" href="css/styles.css?v=20261207-1">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to products</a>
@@ -136,6 +136,10 @@
               <legend>Type</legend>
               <div id="fType" class="filter-options"></div>
             </fieldset>
+            <fieldset class="filter-group" id="fStockGroup">
+              <legend>Availability</legend>
+              <div id="fStock" class="filter-options"></div>
+            </fieldset>
             <fieldset class="filter-group">
               <legend>Processor</legend>
               <div id="fCpu" class="filter-options"></div>
@@ -161,6 +165,9 @@
               <button type="button" class="btn btn-outline filters-toggle" id="filtersToggle" aria-controls="filters" aria-expanded="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
                 Filters <span class="badge" id="filterBadge" hidden>0</span>
+              </button>
+              <button type="button" class="btn btn-outline onhand-toggle" id="onhandToggle" aria-pressed="false" title="Show only models that are on hand" hidden>
+                <i aria-hidden="true"></i>On hand only <span class="n" id="onhandN"></span>
               </button>
               <p class="result-count" id="resultCount" aria-live="polite">Loading products…</p>
               <p class="asof-badge" id="asOfBadge" hidden></p>
@@ -395,8 +402,8 @@
   </div>
 
   <noscript><p class="noscript">This pricelist needs JavaScript enabled to display products.</p></noscript>
-  <script src="js/app.js?v=20261202-1" defer></script>
-  <script src="js/export.js?v=20261202-1" defer></script>
-  <script src="js/match.js?v=20261202-1" defer></script>
+  <script src="js/app.js?v=20261207-1" defer></script>
+  <script src="js/export.js?v=20261207-1" defer></script>
+  <script src="js/match.js?v=20261207-1" defer></script>
 </body>
 </html>

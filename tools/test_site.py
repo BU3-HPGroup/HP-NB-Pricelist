@@ -276,6 +276,16 @@ with sync_playwright() as pw:
     pg.goto(BASE + "#/promos/end-user"); pg.wait_for_selector(".freebie-banner")
     check("promos banner lists excluded models", "Not included with 22 models" in pg.inner_text(".freebie-banner"))
 
+    # ---------- On hand filter ----------
+    pg.goto(BASE + "#/"); pg.wait_for_selector(".card"); pg.wait_for_timeout(300)
+    _oh = [p for p in data if str(p.get("status") or "").lower().replace(" ", "") in ("onhand", "instock", "available")]
+    if _oh and len(_oh) < len(data):
+        check("on hand: toolbar button shown with count", pg.is_visible("#onhandToggle") and pg.inner_text("#onhandN").strip() == str(len(_oh)), pg.inner_text("#onhandN"))
+        pg.click("#onhandToggle"); pg.wait_for_timeout(250)
+        check("on hand: only on-hand models listed", pg.locator("#products .card").count() == len(_oh) and pg.get_attribute("#onhandToggle", "aria-pressed") == "true", str(pg.locator("#products .card").count()))
+        check("on hand: chip + sidebar box checked", "On hand only" in pg.inner_text("#activeChips") and pg.is_checked('#fStock input[value="On hand"]'))
+        pg.click("#onhandToggle"); pg.wait_for_timeout(250)
+        check("on hand: toggling off shows all again", pg.locator("#products .card").count() == len(data))
     # ---------- Alignment + downloads ----------
     pg.goto(BASE + "#/"); pg.wait_for_selector(".card"); pg.wait_for_timeout(300)
     rows_y = pg.evaluate("""() => { const g = {}; document.querySelectorAll('#products .card').forEach(c => {

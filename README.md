@@ -178,6 +178,7 @@ Then open <http://localhost:8000/>.
 
 ## 4. Features
 
+- **On hand filter**: green "On hand only" button in the toolbar (shows the count; click again to show all) and an **Availability** group in Filters (On hand / Order basis / Limited …, from the Status column). Works on the Last-time-buy tab too.
 - **Search** as you type: model, SKU (e.g. `14-kb0105TU` or `kb0105`), processor (`Ultra 7`, `Ryzen 5`), type, color, display and more
 - **Filters** that combine: Type, Processor (Intel/AMD, detected from the CPU text) and SRP price bands (below ₱40,000, then ₱10,000 steps up to ₱100,000+). Each filter shows how many products match, and there's a **Clear all** button.
 - **Grid view and List view**: your choice is remembered for the browser session, and switching keeps your search and filters

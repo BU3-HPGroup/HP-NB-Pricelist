@@ -66,6 +66,7 @@
     fCpu: new Set(),
     fPrice: new Set(),
     fChg: new Set(),     // "What's new" filter: new / price / status
+    fStock: new Set(),   // Availability filter: "On hand", "Order basis", "Limited" … (labels from availability())
     changes: { main: { byKey: {} }, ltb: { byKey: {} } },
     sort: "default",
     view: store.get("hpPricelist.view") === "list" ? "list" : "grid",
@@ -86,12 +87,12 @@
   function setMode(m) {
     if (!state.ds[m]) m = "main";
     if (state.mode === m && state.products === state.ds[m].products) return;
-    state.saved[state.mode] = { t: new Set(state.fTypes), c: new Set(state.fCpu), p: new Set(state.fPrice), g: new Set(state.fChg) };
+    state.saved[state.mode] = { t: new Set(state.fTypes), c: new Set(state.fCpu), p: new Set(state.fPrice), g: new Set(state.fChg), s: new Set(state.fStock) };
     state.mode = m;
     const d = state.ds[m];
     state.products = d.products; state.types = d.types; state.typeMap = d.typeMap;
     const sv = state.saved[m] || { t: new Set(), c: new Set(), p: new Set(), g: new Set() };
-    state.fTypes = sv.t; state.fCpu = sv.c; state.fPrice = sv.p; state.fChg = sv.g || new Set();
+    state.fTypes = sv.t; state.fCpu = sv.c; state.fPrice = sv.p; state.fChg = sv.g || new Set(); state.fStock = sv.s || new Set();
     searchMode = { q: null, phrase: true };
     document.body.classList.toggle("mode-ltb", m === "ltb");
   }
@@ -146,6 +147,7 @@
     if (skip !== "cpu" && state.fCpu.size && !state.fCpu.has(p.cpuBrand || "Other")) return false;
     if (skip !== "price" && state.fPrice.size && !state.fPrice.has(p._band)) return false;
     if (skip !== "chg" && state.fChg.size && !chgKinds(p).some((k) => state.fChg.has(k))) return false;
+    if (skip !== "stock" && state.fStock.size && !state.fStock.has(stockKey(p))) return false;
     return true;
   }
 
@@ -157,6 +159,11 @@
     else l.sort((a, b) => a.row - b.row);
     return l;
   }
+
+  // Availability filter value for a product ("No status" when the pricelist has none)
+  function stockKey(p) { const a = availability(p); return a ? a.label : "No status"; }
+  const STOCK_ORDER = ["On hand", "Limited", "Very limited", "Incoming", "On order", "Order basis", "Sold out", "Out of stock"];
+  const ONHAND = "On hand";
 
   // ---------- Rendering: filters ----------
   function checkHTML(group, value, label, count, checked) {
@@ -190,6 +197,20 @@
     $("#chgLegend").textContent = `(last ${state.changes.windowDays || 14} days)`;
     $("#fChg").innerHTML = kinds.map((k) => checkHTML("chg", k, CHG_LABEL[k], kc[k] || 0, state.fChg.has(k))).join("");
 
+    const sc = countBy("stock", stockKey);
+    const stocks = Array.from(new Set(state.products.map(stockKey)));
+    stocks.sort((a, b) => (STOCK_ORDER.indexOf(a) + 1 || 99) - (STOCK_ORDER.indexOf(b) + 1 || 99));
+    $("#fStockGroup").hidden = stocks.length < 2 && !state.fStock.size;
+    $("#fStock").innerHTML = stocks.map((v) => checkHTML("stock", v, v, sc[v] || 0, state.fStock.has(v))).join("");
+    const ob = $("#onhandToggle");
+    if (ob) {
+      const on = state.fStock.size === 1 && state.fStock.has(ONHAND);
+      ob.hidden = !stocks.includes(ONHAND) || stocks.length < 2;
+      ob.setAttribute("aria-pressed", on ? "true" : "false");
+      ob.classList.toggle("on", on);
+      $("#onhandN").textContent = countBy("stock", stockKey)[ONHAND] || 0;
+    }
+
     const pc = countBy("price", (p) => p._band);
     $("#fPrice").innerHTML = BANDS.map((b) => checkHTML("price", b.id, b.label, pc[b.id] || 0, state.fPrice.has(b.id))).join("");
   }
@@ -201,9 +222,10 @@
     state.fCpu.forEach((v) => chips.push({ g: "cpu", v, label: v }));
     state.fPrice.forEach((v) => chips.push({ g: "price", v, label: (BANDS.find((b) => b.id === v) || {}).label || v }));
     state.fChg.forEach((v) => chips.push({ g: "chg", v, label: CHG_LABEL[v] || v }));
+    state.fStock.forEach((v) => chips.push({ g: "stock", v, label: v === ONHAND ? "On hand only" : v }));
     $("#activeChips").innerHTML = chips.map((c) =>
       `<button type="button" class="chip" data-g="${c.g}" data-v="${esc(c.v)}" aria-label="Remove filter ${esc(c.label)}">${esc(c.label)}${ICONS.x}</button>`).join("");
-    const n = state.fTypes.size + state.fCpu.size + state.fPrice.size + state.fChg.size;
+    const n = state.fTypes.size + state.fCpu.size + state.fPrice.size + state.fChg.size + state.fStock.size;
     const badge = $("#filterBadge");
     badge.textContent = n;
     badge.hidden = n === 0;
@@ -1712,7 +1734,7 @@
     state.query = "";
     $("#search").value = "";
     $("#searchClear").hidden = true;
-    state.fTypes.clear(); state.fCpu.clear(); state.fPrice.clear(); state.fChg.clear();
+    state.fTypes.clear(); state.fCpu.clear(); state.fPrice.clear(); state.fChg.clear(); state.fStock.clear();
     setTypesFromFilters();
     render();
   }
@@ -1737,23 +1759,29 @@
     $("#filters").addEventListener("change", (e) => {
       const i = e.target;
       if (!i.matches("input[type=checkbox]")) return;
-      const set = { type: state.fTypes, cpu: state.fCpu, price: state.fPrice, chg: state.fChg }[i.dataset.group];
+      const set = { type: state.fTypes, cpu: state.fCpu, price: state.fPrice, chg: state.fChg, stock: state.fStock }[i.dataset.group];
       if (i.checked) set.add(i.value); else set.delete(i.value);
       if (i.dataset.group === "type") setTypesFromFilters();
       render();
     });
-    $("#clearFilters").addEventListener("click", () => { state.fTypes.clear(); state.fCpu.clear(); state.fPrice.clear(); state.fChg.clear(); setTypesFromFilters(); render(); });
+    $("#clearFilters").addEventListener("click", () => { state.fTypes.clear(); state.fCpu.clear(); state.fPrice.clear(); state.fChg.clear(); state.fStock.clear(); setTypesFromFilters(); render(); });
     $("#emptyReset").addEventListener("click", clearAll);
     $("#activeChips").addEventListener("click", (e) => {
       const c = e.target.closest(".chip");
       if (!c) return;
       const g = c.dataset.g, v = c.dataset.v;
       if (g === "q") { $("#search").value = ""; $("#searchClear").hidden = true; state.query = ""; }
-      else ({ type: state.fTypes, cpu: state.fCpu, price: state.fPrice, chg: state.fChg })[g].delete(v);
+      else ({ type: state.fTypes, cpu: state.fCpu, price: state.fPrice, chg: state.fChg, stock: state.fStock })[g].delete(v);
       if (g === "type") setTypesFromFilters();
       render();
     });
 
+    $("#onhandToggle").addEventListener("click", () => {
+      const on = state.fStock.size === 1 && state.fStock.has(ONHAND);
+      state.fStock.clear();
+      if (!on) state.fStock.add(ONHAND);
+      render();
+    });
     $("#sort").addEventListener("change", (e) => { state.sort = e.target.value; renderProducts(); });
     $$(".vt-btn").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
 
@@ -2007,7 +2035,7 @@
     context() {
       const r = currentRoute();
       const one = state.fTypes.size === 1 ? state.typeMap[Array.from(state.fTypes)[0]] : null;
-      const filtered = !!(state.query || state.fTypes.size || state.fCpu.size || state.fPrice.size || state.fChg.size);
+      const filtered = !!(state.query || state.fTypes.size || state.fCpu.size || state.fPrice.size || state.fChg.size || state.fStock.size);
       return {
         mode: state.mode,
         onScreen: (state.lastList || []).slice(),
