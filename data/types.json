@@ -29,17 +29,17 @@
     "description": "Convertible 2-in-1 laptops that switch between laptop and tablet modes for work, study and creative tasks."
   },
   {
-    "code": "Omnibook 7",
-    "label": "OmniBook 7",
-    "description": "Premium 14-inch OmniBook 7 AI PCs with OLED displays for professionals and creators."
-  },
-  {
     "code": "Omnibook X Flip",
     "label": "OmniBook X Flip",
     "aliases": [
       "OBX"
     ],
     "description": "Premium OmniBook X Flip convertible AI PCs for professionals who want performance in a versatile 2-in-1 design."
+  },
+  {
+    "code": "Omnibook Ultra",
+    "label": "OmniBook Ultra",
+    "description": "HP's flagship 16-inch AI PCs powered by NVIDIA RTX Spark, built for local AI, creators and developers."
   },
   {
     "code": "Probook",

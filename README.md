@@ -80,6 +80,15 @@ Browsers keep `css/styles.css` and `js/app.js` for a few minutes. When you chang
 
 The tab icon combines the HP and Iontech logos: `favicon.ico` plus `assets/logos/favicon-32.png`, `favicon-192.png` and `apple-touch-icon.png` (phone home screen). Browsers cache icons, so a hard refresh (Ctrl+F5) may be needed to see a change.
 
+### Home spotlight banner (data/spotlight.json)
+
+The home page can feature one model family on a bright banner ("Pick your colour"). Edit `data/spotlight.json`:
+- `active`: `true` shows the spotlight instead of the regular welcome banner; `false` brings the old banner back.
+- `type`: the series it links to (e.g. `Omnibook 5`); "From" price = lowest SRP of that series, from the Excel.
+- `colors`: one entry per colour with `name`, `swatch` (hex) and `id` (product id, e.g. `14-mh0245tu`) — photo, SKU and stock come from products.json.
+- `eyebrow`, `title`, `lead`, `cta`, `facts`: the words on the banner.
+Status values like "Incoming 5 Units" are published as "Incoming" (build_data.py strips unit counts).
+
 ### Promos
 
 Edit `data/promos.json`. Each promo has an `id`, `title`, `start` and `end` (`YYYY-MM-DD`), `caption`, `highlights`, `image` (put the file in `assets/images/promos/`) and `url`.

@@ -649,9 +649,165 @@
         "label": "Status",
         "from": "Incoming",
         "to": "Onhand"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "E2HE0PA",
+        "model": "HP OmniBook 7 NG AI PC 14-hg0079TU",
+        "kind": "removed"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "E2HE1PA",
+        "model": "HP OmniBook 7 NG AI PC 14-hg0080TU",
+        "kind": "removed"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "E47WMPA",
+        "model": "HP OmniBook 3 14-hy0100AU",
+        "kind": "removed"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "E47WSPA",
+        "model": "HP OmniBook 3 16-bu0384TU",
+        "kind": "removed"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "E6GG0PA",
+        "model": "HP OmniBook 3 AI PC 14-ht0270TU",
+        "kind": "removed"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "E6GG2PA",
+        "model": "HP OmniBook 3 AI PC 14-ht0271TU",
+        "kind": "removed"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "E6GG8PA",
+        "model": "HP OmniBook 3 16-by0121AU",
+        "kind": "removed"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "E6GG9PA",
+        "model": "HP OmniBook 3 16-bu0393TU",
+        "kind": "removed"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "E6RZ4PA",
+        "model": "HP OmniBook 3 16-bu0397TU",
+        "kind": "removed"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "E6RZ5PA",
+        "model": "HP OmniBook 3 16-bu0398TU",
+        "kind": "removed"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "E86T3PA",
+        "model": "HP OmniBook Ultra NG AI PC 16-bk0018NU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "E86T4PA",
+        "model": "HP OmniBook Ultra NG AI PC 16-bk0019NU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "E86T5PA",
+        "model": "HP OmniBook Ultra NG AI PC 16-bk0021NU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "EB7W7PA",
+        "model": "HP OmniBook 5 AI PC 14-mh0025TU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "EB7W9PA",
+        "model": "HP OmniBook 5 AI PC 14-mh0026TU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "EB7X1PA",
+        "model": "HP OmniBook 5 AI PC 14-mh0132TU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "EG5D6PA",
+        "model": "HP OmniBook 5 AI PC 14-mh0237TU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "EG5D7PA",
+        "model": "HP OmniBook 5 AI PC 14-mh0238TU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "EG5D8PA",
+        "model": "HP OmniBook 5 AI PC 14-mh0239TU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "EG5D9PA",
+        "model": "HP OmniBook 5 AI PC 14-mh0242TU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "EG5E0PA",
+        "model": "HP OmniBook 5 AI PC 14-mh0241TU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "EG5E1PA",
+        "model": "HP OmniBook 5 AI PC 14-mh0243TU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "EG5E2PA",
+        "model": "HP OmniBook 5 AI PC 14-mh0244TU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "EG5E3PA",
+        "model": "HP OmniBook 5 AI PC 14-mh0245TU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "EG5E4PA",
+        "model": "HP OmniBook 5 AI PC 14-mh0246TU",
+        "kind": "new"
+      },
+      {
+        "date": "2026-12-15",
+        "key": "EN2E9PA",
+        "model": "HP Laptop 15-fc0801AU",
+        "kind": "new"
       }
     ],
-    "updatedAt": "2026-11-05"
+    "updatedAt": "2026-12-15"
   },
   "ltb": {
     "events": [
@@ -708,6 +864,6 @@
         "kind": "removed"
       }
     ],
-    "updatedAt": "2026-11-05"
+    "updatedAt": "2026-12-15"
   }
 }

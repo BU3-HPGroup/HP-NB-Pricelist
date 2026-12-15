@@ -1,0 +1,17 @@
+{
+  "note": "Home-page spotlight banner. Set \"active\": false to go back to the regular welcome banner. Prices, photos and stock come from products.json (the Excel); only the words and colour swatches live here.",
+  "active": true,
+  "type": "Omnibook 5",
+  "eyebrow": "New · HP OmniBook 5 14″",
+  "title": "Pick your colour.",
+  "lead": "Thin, light and ready for every part of the day: Intel Core 5 320, a 14″ 2K OLED display, up to 20 hours of battery and an aluminium body at just 1.16 kg.",
+  "cta": "See all 12 configurations",
+  "colors": [
+    { "name": "Soft Honeydew", "swatch": "#a9c2a5", "id": "14-mh0245tu" },
+    { "name": "Peony Pink", "swatch": "#d7b3c4", "id": "14-mh0246tu" },
+    { "name": "Starlit Blue", "swatch": "#5d6f92", "id": "14-mh0244tu" },
+    { "name": "Smoke Silver", "swatch": "#9a9ea3", "id": "14-mh0025tu" }
+  ],
+  "facts": ["Core 5 320 · 16 TOPS NPU", "14″ 2K OLED · 100% DCI-P3", "60 Wh · up to 20 hrs", "HDMI + 2× USB-C 10 Gbps", "1080p IR camera · Wi-Fi 6E"],
+  "source": "HP OmniBook 5 14-mh0 product pages (hp.com) and HP Maintenance & Service Guide Q32326-001; photos from HP Asset Manager."
+}

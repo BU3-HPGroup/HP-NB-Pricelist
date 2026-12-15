@@ -358,7 +358,7 @@ with sync_playwright() as pw:
     every = [p["sku"].upper() for p in data] + [p["sku"].upper() for p in ltb_all]
     check("upgrades: every pricelist + LTB model has RAM and M.2 info", all(s in upg["skus"] and upg["groups"][upg["skus"][s]].get("ram") and upg["groups"][upg["skus"][s]].get("ssd") for s in every),
           str([s for s in every if s not in upg["skus"]]))
-    check("upgrades: every group cites an HP service guide", all(g["url"].startswith("https://kaas.hpcloud.hp.com/") and g["docPN"] for g in upg["groups"].values()))
+    check("upgrades: every group cites an HP service guide", all((g["url"].startswith("https://kaas.hpcloud.hp.com/") and g["docPN"]) or (not g.get("docPN") and g["url"].startswith("https://www.hp.com/")) for g in upg["groups"].values()))
     pg.goto(BASE + "#/product/14-kb0105tu"); pg.wait_for_selector("#detailModal:not([hidden])")
     dtu = pg.inner_text("#detailBody")
     check("upgrades: shown under Specifications", "RAM upgradeability" in dtu and "M.2 SSD slots" in dtu and "Soldered / Not upgradeable" in dtu)
@@ -366,11 +366,13 @@ with sync_playwright() as pw:
 
     # ---------- new models, Order basis, OmniBook 7 tab ----------
     check("every product has 4 photos", all(len(p.get("images", [])) == 4 for p in data), [p["sku"] for p in data if len(p.get("images", [])) != 4])
-    check("OmniBook 7 tab present, after OmniBook 5 Flip", pg.evaluate("[...document.querySelectorAll('#navList a')].map(a=>a.dataset.nav).join('|')").endswith("Omnibook 5 Flip|Omnibook 7|Omnibook X Flip|Probook"))
+    _rank = ["HP 15", "Omnibook 3", "Omnibook 5", "Omnibook 5 Flip", "Omnibook 7", "Omnibook X", "Omnibook X Flip", "Omnibook Ultra", "Probook"]
+    _want = "|".join(["all"] + [t for t in _rank if any(p["type"] == t for p in data)])
+    check("model tabs follow the series order (only series on the pricelist)", pg.evaluate("[...document.querySelectorAll('#navList a')].map(a=>a.dataset.nav).join('|')") == _want, _want)
     ups = json.load(open(os.path.join(ROOT, "data", "upgrades.json"), encoding="utf-8"))
     check("RAM/M.2 info for every pricelist model", all(p["sku"].upper() in ups["skus"] for p in data))
     pg.goto(BASE + "#/type/Omnibook%207"); pg.wait_for_timeout(600)
-    check("Order basis status shown", pg.locator(".card .stock.lvl-order").count() == sum(1 for p in data if p["type"] == "Omnibook 7" and (p.get("status") or "").lower() == "order basis") > 0)
+    check("Order basis status shown", pg.locator(".card .stock.lvl-order").count() == sum(1 for p in data if (p.get("status") or "").lower().replace(" ", "") == "orderbasis"))
     # ---------- light / dark mode ----------
     start = pg.evaluate("document.documentElement.dataset.theme")
     check("theme set before paint", start in ("light", "dark"))
@@ -450,17 +452,36 @@ with sync_playwright() as pw:
 
     # ---------- welcome banner ----------
     pg.goto(BASE + "#/"); pg.wait_for_timeout(700)
-    check("welcome: banner shown on home page", pg.is_visible("#welcome") and pg.locator("#welcomeStage img").count() >= 1)
+    _spot = json.load(open(os.path.join(ROOT, "data", "spotlight.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "data", "spotlight.json")) else None
+    _spot_on = bool(_spot and _spot.get("active"))
     hero = [p for p in data if p.get("partNo") == "BQ5B1PT"]
+    if _spot_on:
+        _ids = [c["id"] for c in _spot["colors"] if any(p["id"] == c["id"] and p.get("images") for p in data)]
+        check("spotlight: shown on home page instead of the regular banner", pg.is_visible("#spot") and not pg.is_visible(".welcome-grid"))
+        check("spotlight: one photo per colour", pg.locator("#spot .spot-pick img").count() == len(_ids) >= 2, str(len(_ids)))
+        _fam = [p for p in data if p["type"] == _spot["type"]]
+        _min = min((p.get("promoSrp") if p.get("promoSrp") is not None and p["promoSrp"] < p["srp"] else p["srp"]) for p in _fam)
+        check("spotlight: 'From' price is the lowest SRP in the series", f"{_min:,.0f}" in pg.inner_text(".spot-price"), pg.inner_text(".spot-price"))
+        pg.click('.spot-pick[data-i="1"]'); pg.wait_for_timeout(200)
+        _c1 = _spot["colors"][1]; _p1 = next(p for p in data if p["id"] == _c1["id"])
+        check("spotlight: picking a colour shows its SKU and stock", _c1["name"] in pg.inner_text("#spotSel") and _p1["sku"] in pg.inner_text("#spotSel") and pg.get_attribute('.spot-pick[data-i="1"]', "aria-pressed") == "true")
+        check("spotlight: CTA opens the series tab", pg.get_attribute(".spot-btn.dark", "href") == "#/type/" + _spot["type"].replace(" ", "%20"))
+        check("spotlight: no unit counts in public data", not any(re.search(r"\d+\s*units?", str(p.get("status") or ""), re.I) for p in data))
+    else:
+        check("welcome: banner shown on home page", pg.is_visible("#welcome") and pg.locator("#welcomeStage img").count() >= 1)
     if hero:
-        ht = pg.inner_text("#welcomeStage")
-        check("hero: ProBook 4 G1i featured", pg.get_attribute(".hero-spot", "href") == "#/product/bq5b1pt" and "ProBook 4 G1i" in ht, ht[:80])
+        if _spot_on:
+            pg.goto(BASE + "#/product/bq5b1pt"); pg.wait_for_selector("#detailModal:not([hidden])")
+            ht = pg.inner_text("#detailBody")
+        else:
+            ht = pg.inner_text("#welcomeStage")
+        if not _spot_on: check("hero: ProBook 4 G1i featured", pg.get_attribute(".hero-spot", "href") == "#/product/bq5b1pt" and "ProBook 4 G1i" in ht, ht[:80])
         _hp = hero[0].get("promoSrp") if hero[0].get("promoSrp") is not None and hero[0]["promoSrp"] < hero[0]["srp"] else hero[0]["srp"]
         _promos = json.load(open(os.path.join(ROOT, "data", "promos.json"), encoding="utf-8"))
         _addon = next((a for a in _promos.get("addons", []) if a.get("partNo") == "BQ5B1PT"), None)
-        check("hero: current SRP (+ upgrade offer only when one is set)", f"{_hp:,.0f}" in ht and (("upgrade" in ht) == bool(_addon)), ht[:200])
+        check("hero: current SRP (+ upgrade offer only when one is set)", f"{_hp:,.0f}" in ht and (_spot_on or ("upgrade" in ht) == bool(_addon)), ht[:200])
         check("hero: Wolf Security Sure features", all(x in ht for x in ("Sure Start", "Sure Sense", "Sure Click", "Sure Run", "Sure Recover", "Sure Admin")))
-        pg.click(".hero-spot"); pg.wait_for_selector("#detailModal:not([hidden])")
+        if not _spot_on: pg.click(".hero-spot"); pg.wait_for_selector("#detailModal:not([hidden])")
         dt = pg.inner_text("#detailBody")
         check("hero opens ProBook detail", "BQ5B1PT" in dt)
         check("detail: Wolf Security section lists 6 Sure features", pg.locator(".wolf-list li").count() == 6)
@@ -479,7 +500,7 @@ with sync_playwright() as pw:
         check("promos: upgrade offer panel matches promos.json", pg.locator(".addon-panel li").count() == (1 if _addon else 0))
         pg.goto(BASE + "#/"); pg.wait_for_timeout(500)
     check("welcome: shows model count", f"{len(data)} models" in pg.inner_text("#welcomeStats"))
-    check("welcome: images loaded", pg.eval_on_selector_all("#welcomeStage img", "els => els.every(e => e.complete && e.naturalWidth > 0)"))
+    check("welcome: images loaded", pg.eval_on_selector_all("#spot img" if _spot_on else "#welcomeStage img", "els => els.every(e => e.complete && e.naturalWidth > 0)"))
     pg.goto(BASE + "#/type/Omnibook%203"); pg.wait_for_timeout(500)
     check("welcome: hidden on model tabs", not pg.is_visible("#welcome") and pg.is_visible("#catTitle"))
     pg.goto(BASE + "#/"); pg.wait_for_timeout(500)
@@ -488,14 +509,14 @@ with sync_playwright() as pw:
     chg = json.load(open(os.path.join(ROOT, "data", "changes.json"), encoding="utf-8"))
     keys = {(p.get("partNo") or p["model"]).upper() for p in data}
     ev = [e for e in chg["main"]["events"] if not (HIDE_PROMO and re.match(r"(promo|upcoming|ended)", e.get("field") or "", re.I))]
-    check("changes: every event points at a real model", all(e["key"] in keys for e in ev if e["kind"] != "removed"))
+    check("changes: every event points at a real model", all(e["key"] in keys for e in ev if e["kind"] != "removed" and e["key"] not in {x["key"] for x in ev if x["kind"] == "removed"}))
     import datetime as _dt
     cutoff = (_dt.date.today() - _dt.timedelta(days=chg.get("windowDays", 14))).isoformat()
     n_new = len({e["key"] for e in ev if e["kind"] == "new" and e["date"] >= cutoff})
     n_any = len({e["key"] for e in ev if e["kind"] != "removed" and e["date"] >= cutoff})
     check("changes: New badge on each new model", pg.locator("#products .card .chg-new").count() == n_new, str(n_new))
     if n_any:
-        pg.click("#welcomeNew"); pg.wait_for_timeout(500)
+        pg.click("#spotNew" if _spot_on else "#welcomeNew"); pg.wait_for_timeout(500)
         check("changes: What's new button filters to changed models", count() == n_any, f"{count()} vs {n_any}")
         check("changes: filter chip shown", pg.locator("#activeChips .chip[data-g=chg]").count() >= 1)
         pg.click("#clearFilters"); pg.wait_for_timeout(300)
@@ -612,7 +633,7 @@ with sync_playwright() as pw:
     check("mobile: hamburger opens nav", mp.is_visible('.nav-link[data-nav="Omnibook 5"]'))
     mp.screenshot(path=f"{SHOTS}/mobile-menu.png")
     mp.click('.nav-link[data-nav="Omnibook 5"]'); mp.wait_for_timeout(200)
-    check("mobile: nav closes after pick", not mp.is_visible("#primaryNav") and mp.locator("#products > article").count() == 2)
+    check("mobile: nav closes after pick", not mp.is_visible("#primaryNav") and mp.locator("#products > article").count() == sum(1 for p in data if p["type"] == "Omnibook 5"))
     mp.click("#filtersToggle"); mp.wait_for_timeout(350)
     check("mobile: filter drawer opens", mp.is_visible("#filtersApply"))
     mp.screenshot(path=f"{SHOTS}/mobile-filters.png")

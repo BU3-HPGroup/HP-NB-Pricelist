@@ -56,7 +56,7 @@ TYPE_INFO_DEFAULTS = {
 }
 
 # order of the model tabs (entry level first, premium last); unknown types go to the end in Excel order
-TYPE_RANK = ["HP 15", "Omnibook 3", "Omnibook 5", "Omnibook 5 Flip", "Omnibook 7", "Omnibook X", "Omnibook X Flip", "Probook"]
+TYPE_RANK = ["HP 15", "Omnibook 3", "Omnibook 5", "Omnibook 5 Flip", "Omnibook 7", "Omnibook X", "Omnibook X Flip", "Omnibook Ultra", "Probook"]
 
 
 def clean(v):
@@ -89,7 +89,7 @@ def parse_specs(spec):
                 out["formFactor"] = {"clamshell": "Clamshell", "x360": "x360 Convertible (2-in-1)",
                                      "detachable": "Detachable"}[m.group(1)]
             continue
-        if "cpu" not in out and re.search(r"\b(ryzen|core|ultra|celeron|pentium|snapdragon|athlon|intel|amd)\b", pl) \
+        if "cpu" not in out and re.search(r"\b(ryzen|core|ultra|celeron|pentium|snapdragon|athlon|intel|amd|nvidia|n1x)\b", pl) \
                 and "graphics" not in pl:
             out["cpu"] = p
         elif "ram" not in out and re.search(r"\d+\s?gb\b.*(ddr|lpddr)", pl):
@@ -131,6 +131,8 @@ def cpu_brand(cpu):
         return "Intel"
     if "snapdragon" in c:
         return "Qualcomm"
+    if re.search(r"\b(nvidia|n1x)\b", c):
+        return "NVIDIA"
     return None
 
 
@@ -716,7 +718,7 @@ def main():
             "promoTiers": tiers_of(r, srp, dp),
             # "Comments" column, e.g. "Maximum 50 units only until Oct 31, 2026" - shown with the promo price
             "note": str(r["Comments"]).strip() if r.get("Comments") not in (None, "") else None,
-            "status": str(r["Status"]).strip() if r.get("Status") not in (None, "") else None,
+            "status": re.sub(r"\s*\d+\s*units?\b", "", str(r["Status"]), flags=re.I).strip() if r.get("Status") not in (None, "") else None,   # stock counts are never published
             "cpu": spec.get("cpu"),
             "cpuBrand": cpu_brand(spec.get("cpu")),
             "ram": spec.get("ram"),

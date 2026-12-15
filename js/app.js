@@ -186,7 +186,7 @@
 
     const cc = countBy("cpu", (p) => p.cpuBrand || "Other");
     const brands = Array.from(new Set(state.products.map((p) => p.cpuBrand || "Other")));
-    const order = ["Intel", "AMD", "Qualcomm", "Other"];
+    const order = ["Intel", "AMD", "Qualcomm", "NVIDIA", "Other"];
     brands.sort((a, b) => order.indexOf(a) - order.indexOf(b));
     $("#fCpu").innerHTML = brands.map((b) => checkHTML("cpu", b, b, cc[b] || 0, state.fCpu.has(b))).join("");
 
@@ -1102,8 +1102,8 @@
     return [
       ["RAM upgradeability", g.ram, `${esc(g.ram)}${note(g.ramNote)}`],
       ["M.2 SSD slots", g.ssd, `${esc(g.ssd)}${note(g.ssdNote)}`],
-      ["Upgrade info source", g.title, `<a class="spec-src" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">HP Maintenance and Service Guide</a>` +
-        `<small class="spec-note">${esc(g.title)} · Doc. ${esc(g.docPN)} · ${esc(g.edition)}</small>`],
+      ["Upgrade info source", g.title, `<a class="spec-src" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">${g.docPN ? "HP Maintenance and Service Guide" : "HP product specifications"}</a>` +
+        `<small class="spec-note">${esc(g.title)}${g.docPN ? ` · Doc. ${esc(g.docPN)}` : ""} · ${esc(g.edition)}</small>`],
     ];
   }
 
@@ -1311,12 +1311,68 @@
     const use = cls === "w-center" && front ? front : im;
     return use ? `<img class="${cls}" src="${esc(use.src)}" alt="" width="${use.width}" height="${use.height}" decoding="async">` : "";
   }
+  // Home spotlight banner (data/spotlight.json): one model in several colours on a bright banner.
+  // Words and swatches come from the JSON; photos, prices and stock from products.json.
+  function spotData() {
+    const S = state.spotlight;
+    if (!S || !S.active || !state.ds.main) return null;
+    const main = state.ds.main.products;
+    const cols = (S.colors || []).map((c) => ({ ...c, p: main.find((p) => p.id === c.id) })).filter((c) => c.p && c.p.images && c.p.images.length);
+    if (cols.length < 2) return null;
+    const fam = main.filter((p) => p.type === S.type);
+    const from = fam.reduce((m, p) => (srpNow(p) != null && (!m || srpNow(p) < srpNow(m)) ? p : m), null);
+    return { S, cols, fam, from };
+  }
+  function spotHTML(d) {
+    const { S, cols, fam, from } = d;
+    const img = (p) => (p.images.find((x) => /^front$/i.test(x.angle)) || p.images[0]);
+    const nNew = state.ds.main.products.filter((p) => chgKinds(p).length).length;
+    return `<div class="container spot-in">
+      <p class="spot-ey">${esc(S.eyebrow || "New")}</p>
+      <h1 class="spot-title">${esc(S.title || "")}</h1>
+      ${S.lead ? `<p class="spot-lead">${esc(S.lead)}</p>` : ""}
+      <div class="spot-line" role="list">${cols.map((c, i) => { const im = img(c.p); const a = availability(c.p);
+        return `<button type="button" role="listitem" class="spot-pick${i === 0 ? " on" : ""}" data-i="${i}" aria-pressed="${i === 0}" aria-label="${esc(c.name)}">
+          <img src="${esc(im.src)}" alt="${esc(heroName(c.p))} in ${esc(c.name)}" width="${im.width}" height="${im.height}" decoding="async">
+          <span class="spot-cap"><i style="background:${esc(c.swatch || "#ccc")}"></i>${esc(c.name)}</span></button>`; }).join("")}</div>
+      <p class="spot-sel" id="spotSel" aria-live="polite"></p>
+      ${from ? `<p class="spot-price">From<b>${fmtPrice(srpNow(from))}</b>SRP${from.dp != null ? ` · DP ${fmtPrice(from.dp)}` : ""}</p>` : ""}
+      <div class="spot-ctas">
+        <a class="spot-btn dark" href="#/type/${encodeURIComponent(S.type)}">${esc(S.cta || `See all ${fam.length} configurations`)} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="spot-btn" href="#catalogStart" id="spotBrowse">Browse the pricelist</a>
+        ${nNew ? `<button type="button" class="spot-btn" id="spotNew">What's new <span class="wcount">${nNew}</span></button>` : ""}
+      </div>
+      ${(S.facts || []).length ? `<ul class="spot-facts">${S.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+      <p class="spot-stats" id="spotStats"></p>
+    </div>`;
+  }
+  function spotSelect(d, i) {
+    const c = d.cols[i]; if (!c) return;
+    $$("#spot .spot-pick").forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", j === i); });
+    const a = availability(c.p);
+    const same = d.fam.filter((p) => (p.color || "").toLowerCase() === (c.p.color || "").toLowerCase()).length;
+    $("#spotSel").innerHTML = `<b>${esc(c.name)}</b> · ${esc(c.p.sku)}${a ? ` · <span class="stock lvl-${esc(a.level)}"><i></i>${esc(a.label)}</span>` : ""}` +
+      `${same > 1 ? ` · ${same} configurations in this colour` : ""} · <a href="#/product/${encodeURIComponent(c.p.id)}">View details</a>`;
+  }
+
   function renderWelcome(show) {
     const w = $("#welcome");
     w.hidden = !show;
     $("#catalogView").classList.toggle("has-welcome", show);
     if (!show || w.dataset.ready) return;
     const main = state.ds.main.products;
+    const sd = spotData();
+    w.classList.toggle("has-spot", !!sd);
+    $("#spot").hidden = !sd;
+    if (sd) {
+      $("#spot").innerHTML = spotHTML(sd);
+      spotSelect(sd, 0);
+      $("#spot").addEventListener("click", (e) => {
+        const b = e.target.closest(".spot-pick"); if (b) { spotSelect(sd, +b.dataset.i); return; }
+        if (e.target.closest("#spotBrowse")) { e.preventDefault(); scrollToCatalog(); return; }
+        if (e.target.closest("#spotNew")) { $("#welcomeNew").click(); }
+      });
+    }
     let picks = WELCOME_PICKS.map((id) => main.find((p) => p.id === id)).filter((p) => p && p.images && p.images.length);
     if (picks.length < 3) {   // a featured model left the pricelist: fall back to other series
       const seen = new Set(picks.map((p) => p.type));
@@ -1331,6 +1387,7 @@
     const asOf = asOfText(true);
     $("#welcomeStats").innerHTML = `<span><b>${main.length}</b> models</span><span><b>${state.ds.main.types.length}</b> series</span>` +
       (asOf ? `<span>Updated as of <b>${esc(asOf)}</b></span>` : "");
+    if (sd) $("#spotStats").innerHTML = $("#welcomeStats").innerHTML;
     const nNew = main.filter((p) => chgKinds(p).length).length;
     $("#welcomeNew").hidden = nNew === 0;
     $("#welcomeNewCount").textContent = nNew;
@@ -1953,6 +2010,7 @@
         loadJSON("data/changes.json").catch(() => null),
       ]);
       state.alloc = await loadJSON("data/allocation.json").catch(() => null);
+      state.spotlight = await loadJSON("data/spotlight.json").catch(() => null);
       if (!state.alloc || !(state.alloc.rows || []).length) { state.alloc = null; $$('[data-nav="allocation"]').forEach((a) => { a.parentElement && a.parentElement.tagName === "LI" ? a.parentElement.remove() : a.remove(); }); }
       state.upgrades = upgrades;
       // promos.json "hidePromoPrices": true hides every promo price (Promo SRP, Promo DP, dealer-group tiers) site-wide;
