@@ -7,11 +7,62 @@
   "lead": "Thin, light and ready for every part of the day: Intel Core 5 320, a 14″ 2K OLED display, up to 20 hours of battery and an aluminium body at just 1.16 kg.",
   "cta": "See all 12 configurations",
   "colors": [
-    { "name": "Soft Honeydew", "swatch": "#a9c2a5", "id": "14-mh0245tu" },
-    { "name": "Peony Pink", "swatch": "#d7b3c4", "id": "14-mh0246tu" },
-    { "name": "Starlit Blue", "swatch": "#5d6f92", "id": "14-mh0244tu" },
-    { "name": "Smoke Silver", "swatch": "#9a9ea3", "id": "14-mh0025tu" }
+    {
+      "name": "Soft Honeydew",
+      "swatch": "#a9c2a5",
+      "id": "14-mh0245tu"
+    },
+    {
+      "name": "Peony Pink",
+      "swatch": "#d7b3c4",
+      "id": "14-mh0246tu"
+    },
+    {
+      "name": "Starlit Blue",
+      "swatch": "#5d6f92",
+      "id": "14-mh0244tu"
+    },
+    {
+      "name": "Smoke Silver",
+      "swatch": "#9a9ea3",
+      "id": "14-mh0025tu"
+    }
   ],
-  "facts": ["Core 5 320 · 16 TOPS NPU", "14″ 2K OLED · 100% DCI-P3", "60 Wh · up to 20 hrs", "HDMI + 2× USB-C 10 Gbps", "1080p IR camera · Wi-Fi 6E"],
-  "source": "HP OmniBook 5 14-mh0 product pages (hp.com) and HP Maintenance & Service Guide Q32326-001; photos from HP Asset Manager."
+  "facts": [
+    "Core 5 320 · 16 TOPS NPU",
+    "14″ 2K OLED · 100% DCI-P3",
+    "60 Wh · up to 20 hrs",
+    "HDMI + 2× USB-C 10 Gbps",
+    "1080p IR camera · Wi-Fi 6E"
+  ],
+  "source": "HP OmniBook 5 14-mh0 product pages (hp.com) and HP Maintenance & Service Guide Q32326-001; photos from HP Asset Manager.",
+  "secondary": {
+    "active": true,
+    "type": "Omnibook Ultra",
+    "eyebrow": "NVIDIA RTX Spark · HP OmniBook Ultra 16",
+    "title": "Run AI locally. No cloud needed.",
+    "lead": "HP's flagship laptop with NVIDIA RTX Spark puts a 20-core CPU, a 6,144-core Blackwell RTX GPU and up to 128 GB of unified memory on one chip — so large AI models, coding agents and creative tools run right on the laptop: private, fast and even offline.",
+    "badge": "Limited units arriving in the Philippines",
+    "image": "16-bk0018nu",
+    "cta": "See the OmniBook Ultra 16",
+    "points": [
+      {
+        "b": "Local AI, your data stays on the laptop",
+        "s": "Run LLMs, image generation and code agents without sending files to the cloud"
+      },
+      {
+        "b": "NVIDIA CUDA runs natively",
+        "s": "The software behind the world's AI, now on a Windows laptop"
+      },
+      {
+        "b": "Up to 128 GB unified memory",
+        "s": "CPU and RTX GPU share one big memory pool for bigger models"
+      },
+      {
+        "b": "16″ 3K OLED, 120 Hz",
+        "s": "500 nits, 100% DCI-P3, quad speakers, 5MP IR camera"
+      }
+    ],
+    "source": "HP Philippines product pages (16-bk0018NU E86T3PA) and NVIDIA RTX Spark launch coverage; photos from HP Asset Manager."
+  }
 }

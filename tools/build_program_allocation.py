@@ -76,6 +76,9 @@ def main():
     ap.add_argument("--valid-from", default=None, help="first day the allocation applies, e.g. 2026-11-19")
     ap.add_argument("--valid-until", default=None, help="last day, e.g. 2026-11-30")
     ap.add_argument("--reallocation", default=None, help="date of the next reallocation, e.g. 2026-12-01")
+    ap.add_argument("--exclude-customer", action="append", default=[],
+                    help="customer name pattern (regex, case-insensitive) whose sales are not deducted, e.g. 'LAPTOP FACTORY|SLEF'")
+    ap.add_argument("--exclude-why", default="Reported separately")
     ap.add_argument("--realloc-from", default=None,
                     help="reallocation date: earlier placements reduce the group qty, the rest is re-split by area %%")
     ap.add_argument("--fresh-from", default=None,
@@ -167,6 +170,8 @@ def main():
                  "dealerGroup": g0, "group": g0, "doc": str(x[ix("Billing Document")]), "src": src}
             if q < 0 or "CM" in str(x[ix("Document Type")] or "").upper():
                 e["why"] = "Return / credit memo"; ignored.append(e); continue
+            if any(re.search(pat, e["customer"], re.I) for pat in a.exclude_customer):
+                e["why"] = a.exclude_why; ignored.append(e); continue
             if src.lstrip("0").startswith("8"):
                 earlier.append(e); continue
             G = rows[pn]["groups"]

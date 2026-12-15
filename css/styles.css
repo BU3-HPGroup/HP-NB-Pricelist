@@ -2159,7 +2159,7 @@ html body .onhand-toggle.on .n { background: #16a34a; color: #fff; }
 /* ---------- Home spotlight banner: one model in four colours (data/spotlight.json), 2026-12-15 ---------- */
 html body .welcome.has-spot { background: linear-gradient(120deg, #e9f1ff 0%, #f8ecf2 36%, #eef6ec 70%, #f3f4f6 100%) !important; color: #16181d; padding: 0; border-top: 0; }
 .welcome.has-spot .welcome-grid { display: none; }
-.spot-in { padding: 40px 0 30px; text-align: center; }
+.spot-in { padding-top: 40px; padding-bottom: 30px; text-align: center; }
 .spot-ey { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #3d4350; }
 .spot-ey::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
 .spot-title { margin: 10px 0 12px; font-size: 48px; line-height: 1.05; letter-spacing: -.02em; font-weight: 800; color: #111; }
@@ -2188,7 +2188,7 @@ html body .welcome.has-spot { background: linear-gradient(120deg, #e9f1ff 0%, #f
 .spot-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 14px 0 0; font-size: 13px; color: #555b66; }
 .spot-stats b { color: #111; }
 @media (max-width: 760px) {
-  .spot-in { padding: 20px 0 18px; }
+  .spot-in { padding-top: 20px; padding-bottom: 18px; }
   .spot-title { font-size: 34px; }
   .spot-lead { font-size: 15.5px; }
   .spot-line { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 14px -16px 0; padding: 10px 16px 4px; scrollbar-width: none; }
@@ -2209,3 +2209,50 @@ html[data-theme="dark"] .spot-btn.dark { background: #fff; color: #111; border-c
 html[data-theme="dark"] .spot-facts li { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .12); color: #e8ebf0; }
 html[data-theme="dark"] .spot-sel a { color: #8fb0ff; }
 @media (prefers-reduced-motion: reduce) { .spot-pick { transition: none; } .spot-pick:hover, .spot-pick.on { transform: none; } }
+
+/* ---------- Site-wide pastel theme = the OmniBook 5 banner background (2026-12-15) ---------- */
+:root { --k-page-bg: linear-gradient(120deg, #e9f1ff 0%, #f8ecf2 36%, #eef6ec 70%, #f3f4f6 100%); }
+html[data-theme="dark"] { --k-page-bg: linear-gradient(120deg, #18233a 0%, #2a1f2b 36%, #1c2a22 70%, #1d2026 100%); }
+html body, html body[data-type], html body[data-type="Omnibook X Flip"], html body[data-type="Omnibook 5"], html body[data-type="Omnibook 5 Flip"] { background: var(--k-page-bg) fixed !important; background-color: var(--k-page) !important; }
+html body .welcome.has-spot, html[data-theme="dark"] body .welcome.has-spot { background: transparent !important; }
+html body .catalog { background: rgba(255, 255, 255, .88); backdrop-filter: saturate(1.1); }
+html[data-theme="dark"] body .catalog { background: rgba(20, 23, 30, .9); }
+
+/* ---------- Secondary spotlight: NVIDIA RTX Spark (OmniBook Ultra 16) ---------- */
+.spot2 { margin: 26px 0 0; background: radial-gradient(70% 90% at 85% 40%, rgba(118, 185, 0, .22), transparent 60%), linear-gradient(180deg, #0b0d0b 0%, #050605 100%); color: #e9ece6; border-top: 2px solid #76b900; text-align: left; }
+.spot2-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: center; padding-top: 40px; padding-bottom: 38px; }
+.spot2-ey { margin: 0; font-size: 13px; font-weight: 800; color: #76b900; }
+.spot2-title { margin: 8px 0 12px; font-size: 40px; line-height: 1.06; letter-spacing: -.02em; font-weight: 800; color: #fff; }
+.spot2-lead { margin: 0 0 16px; font-size: 16px; line-height: 1.6; color: #c7ccc2; max-width: 560px; }
+.spot2-badge { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 7px 14px; border: 1px solid #76b900; border-radius: 999px; font-size: 13.5px; font-weight: 700; color: #d9f2a8; background: rgba(118, 185, 0, .1); }
+.spot2-badge i { width: 8px; height: 8px; border-radius: 50%; background: #76b900; box-shadow: 0 0 0 4px rgba(118, 185, 0, .25); animation: spot2pulse 1.8s ease-in-out infinite; }
+@keyframes spot2pulse { 50% { box-shadow: 0 0 0 7px rgba(118, 185, 0, 0); } }
+.spot2-pts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.spot2-pts li { border-left: 2px solid #76b900; padding: 4px 0 4px 12px; }
+.spot2-pts b { display: block; font-size: 14.5px; color: #fff; }
+.spot2-pts span { font-size: 13px; color: #a9b0a3; line-height: 1.45; }
+.spot2-img { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto -6px; filter: drop-shadow(0 30px 40px rgba(118, 185, 0, .18)); }
+.spot2-tiers { display: grid; gap: 8px; margin-top: 8px; }
+.spot2-tier { display: grid; grid-template-columns: minmax(0, 1.3fr) auto auto auto; gap: 14px; align-items: center; padding: 10px 14px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 12px; background: rgba(255, 255, 255, .04); color: inherit; text-decoration: none; transition: border-color .2s, background .2s; }
+.spot2-tier:hover { border-color: #76b900; background: rgba(118, 185, 0, .08); }
+.spot2-tier .t-cfg { font-size: 14px; color: #c7ccc2; }
+.spot2-tier .t-cfg b { color: #fff; font-size: 16px; }
+.spot2-tier .t-cfg small { display: block; font-size: 12px; color: #8d9488; }
+.spot2-tier .t-pr { text-align: right; }
+.spot2-tier .t-pr small { display: block; font-size: 11px; font-weight: 700; color: #8d9488; }
+.spot2-tier .t-pr b { font-size: 16px; color: #fff; }
+.spot2-tier .t-st { font-size: 12px; font-weight: 700; color: #76b900; }
+.spot2-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #76b900; color: #0b0d0b; font-weight: 800; font-size: 15px; text-decoration: none; }
+.spot2-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.spot2-btn:hover { background: #8ad100; }
+@media (max-width: 860px) {
+  .spot2-in { grid-template-columns: 1fr; gap: 18px; padding-top: 28px; padding-bottom: 26px; }
+  .spot2-title { font-size: 30px; }
+  .spot2-pts, .spot2-lead { display: none; }
+  .spot2-in { padding-top: 22px; padding-bottom: 22px; }
+  .spot2-badge { margin-bottom: 6px; }
+  .spot2-img { max-width: 300px; }
+  .spot2-tier { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .spot2-tier .t-st { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .spot2-badge i { animation: none; } }

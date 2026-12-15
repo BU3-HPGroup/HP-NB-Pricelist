@@ -1346,6 +1346,35 @@
       <p class="spot-stats" id="spotStats"></p>
     </div>`;
   }
+  // Secondary spotlight (spotlight.json "secondary"): a dark NVIDIA-style band for one series, with its price ladder.
+  function spot2HTML() {
+    const S = state.spotlight && state.spotlight.secondary;
+    if (!S || !S.active || !state.ds.main) return "";
+    const fam = state.ds.main.products.filter((p) => p.type === S.type).sort((a, b) => (srpNow(a) || 0) - (srpNow(b) || 0));
+    if (!fam.length) return "";
+    const hero = fam.find((p) => p.id === S.image && p.images && p.images.length) || fam.find((p) => p.images && p.images.length);
+    const im = hero && (hero.images.find((x) => /^front$/i.test(x.angle)) || hero.images[0]);
+    const mem = (p) => ((p.ram || "").match(/\d+\s*GB/i) || [""])[0].replace(/\s+/, " ");
+    const sto = (p) => ((p.storage || "").match(/\d+\s*(TB|GB)/i) || [""])[0].replace(/\s+/, " ");
+    return `<section class="spot2" aria-labelledby="spot2T"><div class="container spot2-in">
+      <div class="spot2-copy">
+        <p class="spot2-ey">${esc(S.eyebrow || "")}</p>
+        <h2 class="spot2-title" id="spot2T">${esc(S.title || "")}</h2>
+        ${S.lead ? `<p class="spot2-lead">${esc(S.lead)}</p>` : ""}
+        ${S.badge ? `<p class="spot2-badge"><i></i>${esc(S.badge)}</p>` : ""}
+        <ul class="spot2-pts">${(S.points || []).map((x) => `<li><b>${esc(x.b)}</b><span>${esc(x.s)}</span></li>`).join("")}</ul>
+      </div>
+      <div class="spot2-side">
+        ${im ? `<img class="spot2-img" src="${esc(im.src)}" alt="${esc(heroName(hero))}" width="${im.width}" height="${im.height}" loading="lazy" decoding="async">` : ""}
+        <div class="spot2-tiers">${fam.map((p) => { const a = availability(p); return `<a class="spot2-tier" href="#/product/${encodeURIComponent(p.id)}">
+          <span class="t-cfg"><b>${esc(mem(p) || p.sku)}</b>${sto(p) ? ` · ${esc(sto(p))}` : ""}<small>${esc(p.sku)}</small></span>
+          <span class="t-pr"><small>SRP</small><b>${fmtPrice(srpNow(p))}</b></span>
+          <span class="t-pr"><small>DP</small><b>${fmtPrice(p.dp)}</b></span>
+          ${a ? `<span class="t-st">${esc(a.label)}</span>` : ""}</a>`; }).join("")}</div>
+        <a class="spot2-btn" href="#/type/${encodeURIComponent(S.type)}">${esc(S.cta || "See all")} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div></section>`;
+  }
   function spotSelect(d, i) {
     const c = d.cols[i]; if (!c) return;
     $$("#spot .spot-pick").forEach((b, j) => { b.classList.toggle("on", j === i); b.setAttribute("aria-pressed", j === i); });
@@ -1365,7 +1394,7 @@
     w.classList.toggle("has-spot", !!sd);
     $("#spot").hidden = !sd;
     if (sd) {
-      $("#spot").innerHTML = spotHTML(sd);
+      $("#spot").innerHTML = spotHTML(sd) + spot2HTML();
       spotSelect(sd, 0);
       $("#spot").addEventListener("click", (e) => {
         const b = e.target.closest(".spot-pick"); if (b) { spotSelect(sd, +b.dataset.i); return; }

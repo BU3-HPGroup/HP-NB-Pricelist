@@ -87,6 +87,8 @@ The home page can feature one model family on a bright banner ("Pick your colour
 - `type`: the series it links to (e.g. `Omnibook 5`); "From" price = lowest SRP of that series, from the Excel.
 - `colors`: one entry per colour with `name`, `swatch` (hex) and `id` (product id, e.g. `14-mh0245tu`) — photo, SKU and stock come from products.json.
 - `eyebrow`, `title`, `lead`, `cta`, `facts`: the words on the banner.
+- `secondary`: an optional second band under it (currently the NVIDIA RTX Spark / OmniBook Ultra 16 band): `type`, `eyebrow`, `title`, `lead`, `badge`, `image` (product id for the photo), `points` [{b, s}], `cta`. Its price rows (SRP, DP, stock) come from every model of that `type` in the Excel. `"active": false` hides it.
+- The whole site uses the same pastel background as the banner (`--k-page-bg` in css/styles.css; a deeper version in dark mode).
 Status values like "Incoming 5 Units" are published as "Incoming" (build_data.py strips unit counts).
 
 ### Promos
@@ -126,6 +128,7 @@ python tools/build_program_allocation.py \
 - Each group is split GMA 1 26% · GMA 2 46% · PROV 1 10% · PROV 2 12% · PROV 3 6%. OmniBook 5, 5 Flip and X Flip (and a few 3–7 unit groups) are **open to all areas**, still limited by the group's qty.
 - Placements: every file in the sell-out folder, HP-NB invoices from `--since`. Returns and source documents starting with 8 are not deducted. The dealer's group comes from the dealer lists (Ultrium = A; unlisted dealers = C); the area from the Department. If the dealer's group has no qty for a model that is in only one group's program, it comes out of that group (e.g. Silicon Valley / EDS on 15-fc0932AU → Group C). If the model is in several groups, the line is ignored and listed.
 - An area that places more than its share keeps what it placed; the rest of the group is re-split across the other areas. A group that sells more than its program qty shows 0 left and "N over".
+- Sales from a dealer that are already reported elsewhere: `--exclude-customer "LAPTOP FACTORY|\bSLEF\b" --exclude-why "Laptop Factory group · reported separately"` (regex on the customer name; listed under "Not deducted" with that reason). Used from Dec 15, 2026 for the Laptop Factory group (SLEF, Laptop Factory Davao, VIB Laptop Factory).
 - Reallocation (from Dec 1, 2026): add `--realloc-from 2026-12-01`. Placements billed before that date come off each group's qty; what is left is split again by the area %, and only placements from that date count against the areas. Example: `--since 2026-11-05 --as-of 2026-12-02 --valid-from 2026-12-01 --valid-until 2026-12-30 --realloc-from 2026-12-01`.
 - Add `--valid-from 2026-11-19 --valid-until 2026-11-30 --reallocation 2026-12-01`: the tab shows only "Valid November 19 to November 30, 2026 only. Reallocation on December 1." (no other notes, no program dates) and switches to "Allocation ended …" after the last day. Promo SRP and each group's promo DP are shown next to the qty (from the pricelist). Commit `data/allocation.json` only.
 - `--fresh-from 2026-11-19` starts fresh logging: placements before that date are taken off quietly (the Allocation column starts from what was left) and only placements from that date are shown. Keep passing the same `--fresh-from` on later runs so earlier placements stay hidden.
