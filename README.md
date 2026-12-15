@@ -88,7 +88,8 @@ The home page can feature one model family on a bright banner ("Pick your colour
 - `colors`: one entry per colour with `name`, `swatch` (hex) and `id` (product id, e.g. `14-mh0245tu`) — photo, SKU and stock come from products.json.
 - `eyebrow`, `title`, `lead`, `cta`, `facts`: the words on the banner.
 - `secondary`: an optional second band under it (currently the NVIDIA RTX Spark / OmniBook Ultra 16 band): `type`, `eyebrow`, `title`, `lead`, `badge`, `image` (product id for the photo), `points` [{b, s}], `cta`. Its price rows (SRP, DP, stock) come from every model of that `type` in the Excel. `"active": false` hides it.
-- The whole site uses the same pastel background as the banner (`--k-page-bg` in css/styles.css; a deeper version in dark mode).
+- With a `secondary` banner, the home page shows one banner at a time with a switch on top (`tabLabel` / `tabSub` set the tab text; the choice is remembered per browser).
+- Page background ("skin", `body[data-skin]`): home follows the chosen banner (`kudle` = pastel, `rtx` = NVIDIA black/green); the secondary banner's series tab (OmniBook Ultra) always uses `rtx`; every other page uses the pastel (`--k-page-bg`; deeper version in dark mode).
 Status values like "Incoming 5 Units" are published as "Incoming" (build_data.py strips unit counts).
 
 ### Promos

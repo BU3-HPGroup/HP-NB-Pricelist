@@ -1327,7 +1327,7 @@
     const { S, cols, fam, from } = d;
     const img = (p) => (p.images.find((x) => /^front$/i.test(x.angle)) || p.images[0]);
     const nNew = state.ds.main.products.filter((p) => chgKinds(p).length).length;
-    return `<div class="container spot-in">
+    return `<div class="spot-panel" id="spotPanel-kudle" role="tabpanel" aria-labelledby="spotTab-kudle"><div class="container spot-in">
       <p class="spot-ey">${esc(S.eyebrow || "New")}</p>
       <h1 class="spot-title">${esc(S.title || "")}</h1>
       ${S.lead ? `<p class="spot-lead">${esc(S.lead)}</p>` : ""}
@@ -1344,7 +1344,37 @@
       </div>
       ${(S.facts || []).length ? `<ul class="spot-facts">${S.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
       <p class="spot-stats" id="spotStats"></p>
-    </div>`;
+    </div></div>`;
+  }
+  // Banner switch (OmniBook 5 colours | NVIDIA RTX Spark): one banner at a time; the page background follows it.
+  const SPOT_KEY = "hppl-spot";
+  function spotChoice() {
+    const sec = state.spotlight && state.spotlight.secondary && state.spotlight.secondary.active;
+    let v = ""; try { v = localStorage.getItem(SPOT_KEY) || ""; } catch (e) {}
+    return sec && v === "rtx" ? "rtx" : "kudle";
+  }
+  function spotTabsHTML() {
+    const S = state.spotlight, B = S && S.secondary;
+    if (!B || !B.active) return "";
+    const on = spotChoice();
+    const tab = (k, label, sub) => `<button type="button" role="tab" class="spot-tab tab-${k}" id="spotTab-${k}" aria-controls="spotPanel-${k}" aria-selected="${on === k}" tabindex="${on === k ? 0 : -1}" data-skin="${k}"><b>${esc(label)}</b><small>${esc(sub)}</small></button>`;
+    return `<div class="container spot-tabs-wrap"><div class="spot-tabs" role="tablist" aria-label="Featured laptops">
+      ${tab("kudle", S.tabLabel || "OmniBook 5", S.tabSub || "Pick your colour")}${tab("rtx", B.tabLabel || "OmniBook Ultra 16", B.tabSub || "NVIDIA RTX Spark")}</div></div>`;
+  }
+  function spotShow(k, focus) {
+    try { localStorage.setItem(SPOT_KEY, k); } catch (e) {}
+    $$("#spot .spot-tab").forEach((t) => { const on = t.dataset.skin === k; t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    const a = $("#spotPanel-kudle"), b = $("#spotPanel-rtx");
+    if (a) a.hidden = k !== "kudle";
+    if (b) b.hidden = k !== "rtx";
+    applySkin();
+  }
+  // Page skin: home follows the chosen banner, the OmniBook Ultra tab is always RTX, every other page uses the pastel theme.
+  function applySkin() {
+    const r = currentRoute();
+    const home = r.view === "all" && state.mode === "main" && !!(state.spotlight && state.spotlight.active);
+    const ultra = r.view === "type" && state.spotlight && state.spotlight.secondary && r.type === state.spotlight.secondary.type;
+    document.body.dataset.skin = home ? spotChoice() : ultra ? "rtx" : "kudle";
   }
   // Secondary spotlight (spotlight.json "secondary"): a dark NVIDIA-style band for one series, with its price ladder.
   function spot2HTML() {
@@ -1356,10 +1386,10 @@
     const im = hero && (hero.images.find((x) => /^front$/i.test(x.angle)) || hero.images[0]);
     const mem = (p) => ((p.ram || "").match(/\d+\s*GB/i) || [""])[0].replace(/\s+/, " ");
     const sto = (p) => ((p.storage || "").match(/\d+\s*(TB|GB)/i) || [""])[0].replace(/\s+/, " ");
-    return `<section class="spot2" aria-labelledby="spot2T"><div class="container spot2-in">
+    return `<section class="spot2" id="spotPanel-rtx" role="tabpanel" aria-labelledby="spotTab-rtx"><div class="container spot2-in">
       <div class="spot2-copy">
         <p class="spot2-ey">${esc(S.eyebrow || "")}</p>
-        <h2 class="spot2-title" id="spot2T">${esc(S.title || "")}</h2>
+        <h2 class="spot2-title">${esc(S.title || "")}</h2>
         ${S.lead ? `<p class="spot2-lead">${esc(S.lead)}</p>` : ""}
         ${S.badge ? `<p class="spot2-badge"><i></i>${esc(S.badge)}</p>` : ""}
         <ul class="spot2-pts">${(S.points || []).map((x) => `<li><b>${esc(x.b)}</b><span>${esc(x.s)}</span></li>`).join("")}</ul>
@@ -1394,9 +1424,17 @@
     w.classList.toggle("has-spot", !!sd);
     $("#spot").hidden = !sd;
     if (sd) {
-      $("#spot").innerHTML = spotHTML(sd) + spot2HTML();
+      $("#spot").innerHTML = spotTabsHTML() + spotHTML(sd) + spot2HTML();
       spotSelect(sd, 0);
+      spotShow(spotChoice());
+      $("#spot").addEventListener("keydown", (e) => {
+        const t = e.target.closest(".spot-tab"); if (!t || !/^(ArrowLeft|ArrowRight|Home|End)$/.test(e.key)) return;
+        e.preventDefault(); const tabs = $$("#spot .spot-tab"); let i = tabs.indexOf(t);
+        i = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        spotShow(tabs[i].dataset.skin, true);
+      });
       $("#spot").addEventListener("click", (e) => {
+        const tb = e.target.closest(".spot-tab"); if (tb) { spotShow(tb.dataset.skin); return; }
         const b = e.target.closest(".spot-pick"); if (b) { spotSelect(sd, +b.dataset.i); return; }
         if (e.target.closest("#spotBrowse")) { e.preventDefault(); scrollToCatalog(); return; }
         if (e.target.closest("#spotNew")) { $("#welcomeNew").click(); }
@@ -1762,6 +1800,7 @@
     document.body.classList.toggle("mode-ltb", !sites && state.mode === "ltb");
     // lets the stylesheet give each model family its own look (e.g. premium OmniBook pages)
     if (r.view === "type" && r.type) document.body.dataset.type = r.type; else delete document.body.dataset.type;
+    applySkin();
     const key = r.view + ":" + (r.type || "");
     if (!sites && key !== lastRouteKey && r.view !== "ltb") {
       // only reset the type selection when the page (All / a Type tab) actually changes,

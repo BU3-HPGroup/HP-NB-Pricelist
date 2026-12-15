@@ -1,5 +1,5 @@
 {
-  "note": "Home-page spotlight banner. Set \"active\": false to go back to the regular welcome banner. Prices, photos and stock come from products.json (the Excel); only the words and colour swatches live here.",
+  "note": "Home-page banners. \"active\": false goes back to the regular welcome banner. With a \"secondary\" banner, visitors switch between the two with the tabs on top; the page background follows the chosen banner (OmniBook Ultra tab always uses the RTX look). Prices, photos and stock come from products.json (the Excel); only the words and colour swatches live here.",
   "active": true,
   "type": "Omnibook 5",
   "eyebrow": "New · HP OmniBook 5 14″",
@@ -63,6 +63,10 @@
         "s": "500 nits, 100% DCI-P3, quad speakers, 5MP IR camera"
       }
     ],
-    "source": "HP Philippines product pages (16-bk0018NU E86T3PA) and NVIDIA RTX Spark launch coverage; photos from HP Asset Manager."
-  }
+    "source": "HP Philippines product pages (16-bk0018NU E86T3PA) and NVIDIA RTX Spark launch coverage; photos from HP Asset Manager.",
+    "tabLabel": "OmniBook Ultra 16",
+    "tabSub": "NVIDIA RTX Spark"
+  },
+  "tabLabel": "OmniBook 5",
+  "tabSub": "Pick your colour"
 }
