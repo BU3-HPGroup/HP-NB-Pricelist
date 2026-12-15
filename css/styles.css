@@ -2291,3 +2291,27 @@ html body[data-skin="rtx"] .site-footer * { color: #a9b0a3; }
 }
 html body[data-skin="rtx"] .catalog { background: #fff; }
 html[data-theme="dark"] body[data-skin="rtx"] .catalog { background: #14171c; }
+
+/* ---------- Pricelist accent follows the banner / skin (2026-12-15 c) ----------
+   --skin-acc colours a thin bar on top of the product panel, card hover rings, ticked filters and filter chips.
+   When the banner is switched, .skin-flip plays a short sweep on the bar and a soft glow on the panel. */
+body { --skin-acc: #024ad8; --skin-bar: linear-gradient(90deg, #8fb2f5 0%, #e7a9c3 35%, #9fcb98 70%, #b9bec6 100%); --skin-glow: rgba(143, 178, 245, .35); }
+body[data-skin="rtx"] { --skin-acc: #76b900; --skin-bar: linear-gradient(90deg, #3f6a00 0%, #76b900 50%, #b6f03c 100%); --skin-glow: rgba(118, 185, 0, .35); }
+html body .catalog { position: relative; overflow: visible; }
+html body .catalog::before { content: ""; position: absolute; left: 18px; right: 18px; top: -1px; height: 3px; border-radius: 0 0 3px 3px; background: var(--skin-bar); background-size: 200% 100%; transition: background .4s; pointer-events: none; }
+html body .card { transition: border-color .25s, box-shadow .25s, transform .25s; }
+html body .card:hover { border-color: var(--skin-acc) !important; box-shadow: 0 0 0 1px var(--skin-acc), 0 10px 28px var(--skin-glow) !important; }
+html body .check input:checked + .box { background: var(--skin-acc); border-color: var(--skin-acc); }
+body[data-skin="rtx"] .check input:checked + .box svg { color: #0b0d0b; stroke: #0b0d0b; }
+html body .chip { background: color-mix(in srgb, var(--skin-acc) 12%, transparent); color: color-mix(in srgb, var(--skin-acc) 80%, #000); transition: background .3s, color .3s; }
+html[data-theme="dark"] body .chip { color: color-mix(in srgb, var(--skin-acc) 70%, #fff); }
+/* switch effect */
+@keyframes skinSweep { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes skinGlow { 0% { box-shadow: 0 0 0 0 var(--skin-glow); } 40% { box-shadow: 0 0 0 6px var(--skin-glow); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes skinCard { 0% { opacity: .55; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
+html body .catalog.skin-flip::before { animation: skinSweep .8s ease-out; }
+html body .catalog.skin-flip { animation: skinGlow .9s ease-out; }
+html body .catalog.skin-flip .card { animation: skinCard .45s ease-out both; }
+html body .catalog.skin-flip .card:nth-child(2) { animation-delay: .04s; } html body .catalog.skin-flip .card:nth-child(3) { animation-delay: .08s; }
+html body .catalog.skin-flip .card:nth-child(4) { animation-delay: .12s; } html body .catalog.skin-flip .card:nth-child(5) { animation-delay: .16s; } html body .catalog.skin-flip .card:nth-child(6) { animation-delay: .2s; }
+@media (prefers-reduced-motion: reduce) { html body .catalog.skin-flip, html body .catalog.skin-flip::before, html body .catalog.skin-flip .card { animation: none; } }

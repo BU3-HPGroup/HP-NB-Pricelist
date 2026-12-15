@@ -1367,7 +1367,13 @@
     const a = $("#spotPanel-kudle"), b = $("#spotPanel-rtx");
     if (a) a.hidden = k !== "kudle";
     if (b) b.hidden = k !== "rtx";
+    const before = document.body.dataset.skin;
     applySkin();
+    const cat = $("#catalogStart");
+    if (cat && before && before !== document.body.dataset.skin) {   // short sweep + glow on the pricelist when the banner changes
+      cat.classList.remove("skin-flip"); void cat.offsetWidth; cat.classList.add("skin-flip");
+      clearTimeout(spotShow.t); spotShow.t = setTimeout(() => cat.classList.remove("skin-flip"), 1000);
+    }
   }
   // Page skin: home follows the chosen banner, the OmniBook Ultra tab is always RTX, every other page uses the pastel theme.
   function applySkin() {
